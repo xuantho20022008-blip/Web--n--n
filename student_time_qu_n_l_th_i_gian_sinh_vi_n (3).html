@@ -1,0 +1,3798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Student Time" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23007AFF'/%3E%3Ccircle cx='90' cy='90' r='50' fill='none' stroke='%23FFFFFF' stroke-width='12'/%3E%3Cpath d='M90 58v34l22 14' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Student%20Time%22%2C%22short_name%22%3A%22Student%20Time%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23F2F2F7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20180%20180%27%253E%253Crect%2520width%3D%27180%27%2520height%3D%27180%27%2520rx%3D%2740%27%2520fill%3D%27%2523007AFF%27%2F%3E%253Ccircle%2520cx%3D%2790%27%2520cy%3D%2790%27%2520r%3D%2750%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2712%27%2F%3E%253Cpath%2520d%3D%27M90%2058v34l22%2014%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2712%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%3E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <title>Student Time</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grouped: #F2F2F7;
+      --surface: #FFFFFF;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --ios-blue: #007AFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E5E5EA;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Desktop preview shell */
+    .outer-stage {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .frame-toggle-bar {
+      display: none;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: min(852px, calc(100dvh - 70px));
+      min-height: 620px;
+      background: var(--bg-grouped);
+      border-radius: 38px;
+      box-shadow:
+        0 24px 60px -15px rgba(15, 23, 42, 0.25),
+        0 0 0 9px #1C1C1E,
+        0 0 0 11px rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fullscreen desktop mode */
+    body.desktop-fullscreen .outer-stage {
+      padding: 0;
+      gap: 0;
+      background: var(--bg-grouped);
+    }
+    body.desktop-fullscreen .app-shell {
+      max-width: 100%;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.desktop-fullscreen .frame-toggle-bar {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 90;
+    }
+
+    @media (min-width: 520px) {
+      .frame-toggle-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 519px) {
+      html, body {
+        background: var(--bg-grouped);
+      }
+      .outer-stage {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .app-shell {
+        max-width: 100%;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .ios-header {
+      background: rgba(242, 242, 247, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--hairline);
+      padding-top: max(10px, env(safe-area-inset-top));
+    }
+
+    .ios-tabbar {
+      background: rgba(249, 249, 251, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--hairline);
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+
+    .ios-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .suggested-card {
+      background: #F5F3FF;
+      border: 1.5px dashed #8B5CF6;
+      border-radius: 16px;
+    }
+
+    .tap-target {
+      min-height: 44px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .subtle-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .subtle-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.14);
+      border-radius: 9999px;
+    }
+
+    /* Smooth subtle modal & toast transitions */
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.16s ease-out;
+    }
+    .modal-sheet {
+      animation: slideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+    .toast-anim {
+      animation: slideUp 0.18s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-stage">
+    <!-- Compact Desktop Frame Toggle -->
+    <div class="frame-toggle-bar">
+      <button
+        id="btn-frame-toggle"
+        type="button"
+        onclick="toggleDesktopFrame()"
+        class="px-3.5 py-1.5 rounded-full bg-white/95 border border-black/10 shadow-sm text-[12px] font-semibold text-slate-700 hover:bg-white active:scale-95 transition flex items-center gap-1.5"
+      >
+        <span id="frame-toggle-label">Toàn màn hình</span>
+      </button>
+    </div>
+
+    <!-- Main App Shell -->
+    <div id="app-shell" class="app-shell">
+      <!-- Sticky Top Bar -->
+      <header class="ios-header shrink-0 px-4 pb-2.5 z-20">
+        <div class="flex items-center justify-between gap-2 min-h-[40px]">
+          <div class="min-w-0">
+            <h1 id="header-title" class="text-[22px] font-bold tracking-tight text-slate-900 leading-tight truncate">Hôm nay</h1>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Cloud / Sync Status (T2) -->
+            <button
+              type="button"
+              onclick="openSyncModal()"
+              aria-label="Trạng thái đồng bộ"
+              class="w-10 h-10 rounded-full bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-slate-700 active:scale-95 transition relative"
+              title="Đồng bộ & Tài khoản Google (T2)"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
+            </button>
+            <!-- Settings / Buffer & PWA guide -->
+            <button
+              type="button"
+              onclick="openSettingsModal()"
+              aria-label="Cài đặt giờ đệm và hướng dẫn PWA"
+              class="w-10 h-10 rounded-full bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-slate-700 active:scale-95 transition"
+              title="Cài đặt giờ đệm & PWA"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <main id="main-content" class="flex-1 overflow-y-auto subtle-scroll px-3.5 pt-3 pb-24 space-y-3.5"></main>
+
+      <!-- Toast Container -->
+      <div id="toast-container" class="pointer-events-none absolute left-3.5 right-3.5 bottom-[84px] z-50 flex flex-col items-center gap-2"></div>
+
+      <!-- Modal Root -->
+      <div id="modal-root"></div>
+
+      <!-- Exact 3-Tab Bottom Navigation -->
+      <nav class="ios-tabbar shrink-0 px-2 pt-1.5 z-30">
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" data-tab="today" onclick="switchTab('today')" class="tab-btn tap-target flex flex-col items-center justify-center rounded-xl py-1 transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-[11px] font-semibold mt-0.5">Hôm nay</span>
+          </button>
+          <button type="button" data-tab="week" onclick="switchTab('week')" class="tab-btn tap-target flex flex-col items-center justify-center rounded-xl py-1 transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[11px] font-semibold mt-0.5">Tuần</span>
+          </button>
+          <button type="button" data-tab="goals" onclick="switchTab('goals')" class="tab-btn tap-target flex flex-col items-center justify-center rounded-xl py-1 transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span class="text-[11px] font-semibold mt-0.5">Mục tiêu</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & CORE CONFIG
+    // =========================================================================
+    const STORAGE_KEY = 'student_time_v2';
+    const WEEK_MIN = 7 * 1440; // 10080
+    const DAY_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    const DAY_FULL = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+    const ICS_BYDAY = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+
+    // Transient UI State (not persisted)
+    let activeTab = 'today'; // 'today' | 'week' | 'goals'
+    let selectedDayIdx = getTodayDayIdx(); // 0=T2 .. 6=CN
+    let showCompletedQueue = false;
+    let aiTopicHint = '';
+    let aiRawInput = '';
+    let aiParsedPreview = null; // { valid: [], errors: [] }
+    let sampleBannerDismissed = false;
+    let undoTimer = null;
+    let toastTimer = null;
+    let desktopFullscreen = false;
+
+    // =========================================================================
+    // DATE & TIME UTILITIES
+    // =========================================================================
+    function getTodayDayIdx(date = new Date()) {
+      return (date.getDay() + 6) % 7; // 0=T2 .. 6=CN
+    }
+
+    function pad2(n) {
+      return String(Math.floor(Math.max(0, n))).padStart(2, '0');
+    }
+
+    function toMin(hhmm) {
+      if (!hhmm || typeof hhmm !== 'string') return 0;
+      const parts = hhmm.split(':');
+      if (parts.length !== 2) return 0;
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return 0;
+      return Math.max(0, Math.min(1439, h * 60 + m));
+    }
+
+    function fromMin(totalMin) {
+      const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      return `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+    }
+
+    function toDateKey(dateObj) {
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+    }
+
+    function getDateForWeekdayOffset(targetDayIdx, baseDate = new Date()) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const currentIdx = getTodayDayIdx(d);
+      const diff = targetDayIdx - currentIdx;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getUpcomingDateForWeekday(targetDayIdx, baseDate = new Date()) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const currentIdx = getTodayDayIdx(d);
+      const diff = (targetDayIdx - currentIdx + 7) % 7;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function formatVietnameseDate(dateObj) {
+      const dayName = DAY_FULL[getTodayDayIdx(dateObj)];
+      return `${dayName}, ${pad2(dateObj.getDate())}/${pad2(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}`;
+    }
+
+    function extractRoomLabel(note) {
+      if (!note) return '';
+      const text = String(note).trim();
+      const roomMatch = text.match(/(?:phòng|p\.?|room)\s*(?:thực\s*hành\s*)?[:\-]?\s*([A-Za-z0-9._-]+)/i);
+      if (roomMatch && roomMatch[1]) {
+        return `P.${roomMatch[1].replace(/^\./, '')}`;
+      }
+      const firstSeg = text.split(/[·;|]/)[0].trim();
+      if (firstSeg && firstSeg.length <= 18) return firstSeg;
+      return '';
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsArg(str) {
+      return escapeHtml(String(str == null ? '' : str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, ' '));
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    // =========================================================================
+    // CIRCULAR WEEKLY INTERVAL MATH ENGINE (0 .. WEEK_MIN)
+    // =========================================================================
+
+    function expandToWeekSegments(dayIdx, startMin, endMin, meta = {}) {
+      const d = ((Number(dayIdx) % 7) + 7) % 7;
+      const s = Math.max(0, Math.min(1439, Math.round(startMin)));
+      const e = Math.max(0, Math.min(1440, Math.round(endMin)));
+      if (s === e) return [];
+
+      if (e > s) {
+        return [{
+          ...meta,
+          day: d,
+          startMin: s,
+          endMin: e,
+          start: d * 1440 + s,
+          end: d * 1440 + e,
+          originDay: d,
+          fullEndMin: e,
+          isOvernightStart: false,
+          isContinuation: false
+        }];
+      }
+
+      const segs = [{
+        ...meta,
+        day: d,
+        startMin: s,
+        endMin: 1440,
+        start: d * 1440 + s,
+        end: (d + 1) * 1440,
+        originDay: d,
+        fullEndMin: e,
+        isOvernightStart: true,
+        isContinuation: false
+      }];
+
+      if (e > 0) {
+        const nextDay = (d + 1) % 7;
+        segs.push({
+          ...meta,
+          day: nextDay,
+          startMin: 0,
+          endMin: e,
+          start: nextDay * 1440,
+          end: nextDay * 1440 + e,
+          originDay: d,
+          fullEndMin: e,
+          isOvernightStart: false,
+          isContinuation: true
+        });
+      }
+
+      return segs;
+    }
+
+    function getSleepIntervals(bufferSettings) {
+      if (!bufferSettings) return [];
+      const s = toMin(bufferSettings.sleepStart || '23:00');
+      const e = toMin(bufferSettings.sleepEnd || '06:00');
+      if (s === e) return [];
+
+      const intervals = [];
+      for (let d = 0; d < 7; d++) {
+        const base = d * 1440;
+        if (s < e) {
+          intervals.push([base + s, base + e]);
+        } else {
+          intervals.push([base + s, base + 1440]);
+          if (e > 0) {
+            const nextBase = ((d + 1) % 7) * 1440;
+            intervals.push([nextBase, nextBase + e]);
+          }
+        }
+      }
+      return intervals;
+    }
+
+    function isMinuteInSleep(minuteOfDay, bufferSettings) {
+      if (!bufferSettings) return false;
+      const m = ((Math.round(minuteOfDay) % 1440) + 1440) % 1440;
+      const s = toMin(bufferSettings.sleepStart || '23:00');
+      const e = toMin(bufferSettings.sleepEnd || '06:00');
+      if (s === e) return false;
+      return s < e ? (m >= s && m < e) : (m >= s || m < e);
+    }
+
+    function doesRangeOverlapSleep(startMin, endMin, bufferSettings) {
+      if (!bufferSettings) return false;
+      const s = Math.max(0, Math.min(1439, Math.round(startMin)));
+      const e = Math.max(0, Math.min(1440, Math.round(endMin)));
+      if (s === e) return false;
+
+      const sleepIntervals = getSleepIntervals(bufferSettings);
+      const rangeSegs = expandToWeekSegments(0, s, e);
+
+      for (const r of rangeSegs) {
+        for (const [slStart, slEnd] of sleepIntervals) {
+          if (r.start < slEnd && slStart < r.end) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function expandCircularBuffer(start, end, buf) {
+      const b = Math.max(0, Number(buf) || 0);
+      const rawStart = start - b;
+      const rawEnd = end + b;
+      if (rawEnd - rawStart >= WEEK_MIN) {
+        return [[0, WEEK_MIN]];
+      }
+
+      const out = [];
+      if (rawStart < 0) {
+        out.push([WEEK_MIN + rawStart, WEEK_MIN]);
+        out.push([0, Math.min(WEEK_MIN, rawEnd)]);
+      } else if (rawEnd > WEEK_MIN) {
+        out.push([Math.max(0, rawStart), WEEK_MIN]);
+        out.push([0, rawEnd - WEEK_MIN]);
+      } else {
+        out.push([rawStart, rawEnd]);
+      }
+      return out.filter(([x, y]) => y > x);
+    }
+
+    function mergeIntervals(intervals) {
+      if (!Array.isArray(intervals) || intervals.length === 0) return [];
+      const cleaned = intervals
+        .map(([s, e]) => [Math.max(0, s), Math.min(WEEK_MIN, e)])
+        .filter(([s, e]) => e > s)
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+
+      if (cleaned.length === 0) return [];
+      const merged = [cleaned[0]];
+      for (let i = 1; i < cleaned.length; i++) {
+        const [curS, curE] = cleaned[i];
+        const last = merged[merged.length - 1];
+        if (curS <= last[1]) {
+          last[1] = Math.max(last[1], curE);
+        } else {
+          merged.push([curS, curE]);
+        }
+      }
+      return merged;
+    }
+
+    function circularGap(aStart, aEnd, bStart, bEnd) {
+      if (aStart < bEnd && bStart < aEnd) return -1;
+      const [firstStart, firstEnd, secondStart, secondEnd] = aStart <= bStart
+        ? [aStart, aEnd, bStart, bEnd]
+        : [bStart, bEnd, aStart, aEnd];
+      const forwardGap = secondStart - firstEnd;
+      const wrapGap = (firstStart + WEEK_MIN) - secondEnd;
+      return Math.min(forwardGap, wrapGap);
+    }
+
+    function getAllActiveSegments(fixedEvents, approvedSlots, goalsOverride = null) {
+      const goals = Array.isArray(goalsOverride)
+        ? goalsOverride
+        : (state && Array.isArray(state.studyGoals) ? state.studyGoals : []);
+      const segs = [];
+
+      if (Array.isArray(fixedEvents)) {
+        for (const ev of fixedEvents) {
+          if (!ev) continue;
+          const day = ev.scheduleScope === 'date' && ev.dateStr
+            ? getTodayDayIdx(new Date(ev.dateStr + 'T00:00:00'))
+            : (((Number(ev.day) || 0) % 7) + 7) % 7;
+          segs.push(...expandToWeekSegments(day, toMin(ev.startTime), toMin(ev.endTime), {
+            sourceType: 'fixed',
+            eventType: ev.type || 'class',
+            id: ev.id,
+            title: ev.title || 'Lịch cố định',
+            note: ev.note || '',
+            raw: ev
+          }));
+        }
+      }
+
+      if (Array.isArray(approvedSlots)) {
+        for (const sl of approvedSlots) {
+          if (!sl) continue;
+          const goal = goals.find(g => g.id === sl.goalId);
+          const day = (((Number(sl.day) || 0) % 7) + 7) % 7;
+          segs.push(...expandToWeekSegments(day, toMin(sl.startTime), toMin(sl.endTime), {
+            sourceType: 'study',
+            eventType: 'study',
+            id: sl.id,
+            goalId: sl.goalId,
+            title: goal ? goal.title : 'Tự học',
+            note: sl.note || (goal ? goal.note : ''),
+            raw: sl
+          }));
+        }
+      }
+
+      return segs;
+    }
+
+    function computeFreeWindows(fixedEvents, approvedSlots, bufferSettings, goalsOverride = null) {
+      const buf = Math.max(0, Number(bufferSettings.bufferMin) || 0);
+      const blocked = [];
+
+      blocked.push(...getSleepIntervals(bufferSettings));
+
+      const segs = getAllActiveSegments(fixedEvents, approvedSlots, goalsOverride);
+      for (const seg of segs) {
+        blocked.push(...expandCircularBuffer(seg.start, seg.end, buf));
+      }
+
+      const merged = mergeIntervals(blocked);
+
+      const rawFree = [];
+      let cursor = 0;
+      for (const [bStart, bEnd] of merged) {
+        if (bStart > cursor) {
+          rawFree.push([cursor, bStart]);
+        }
+        cursor = Math.max(cursor, bEnd);
+      }
+      if (cursor < WEEK_MIN) {
+        rawFree.push([cursor, WEEK_MIN]);
+      }
+
+      const freeByDay = [[], [], [], [], [], [], []];
+      for (const [fStart, fEnd] of rawFree) {
+        let cur = Math.max(0, fStart);
+        const endCap = Math.min(WEEK_MIN, fEnd);
+        while (cur < endCap) {
+          const dayIdx = Math.floor(cur / 1440);
+          if (dayIdx >= 7) break;
+          const dayEnd = (dayIdx + 1) * 1440;
+          const sliceEnd = Math.min(endCap, dayEnd);
+          const startMin = cur - dayIdx * 1440;
+          const endMin = sliceEnd - dayIdx * 1440;
+          if (endMin > startMin) {
+            freeByDay[dayIdx].push({ startMin, endMin });
+          }
+          cur = sliceEnd;
+        }
+      }
+
+      return freeByDay;
+    }
+
+    function detectConflicts(fixedEvents, approvedSlots, bufferMin = 30) {
+      const buf = Math.max(0, Number(bufferMin) || 0);
+      const segs = getAllActiveSegments(fixedEvents, approvedSlots);
+      const hardConflicts = [];
+      const bufferWarnings = [];
+      const seenHard = new Set();
+      const seenWarn = new Set();
+      const hardEntityPairs = new Set();
+
+      for (let i = 0; i < segs.length; i++) {
+        const a = segs[i];
+        for (let j = i + 1; j < segs.length; j++) {
+          const b = segs[j];
+          if (a.sourceType === b.sourceType && a.id === b.id) continue;
+
+          const pairBase = [a.sourceType + a.id, b.sourceType + b.id].sort().join('|');
+
+          if (a.start < b.end && b.start < a.end) {
+            const ovStartWeek = Math.max(a.start, b.start);
+            const ovEndWeek = Math.min(a.end, b.end);
+            const overlapMin = ovEndWeek - ovStartWeek;
+            if (overlapMin <= 0) continue;
+
+            const day = Math.floor(ovStartWeek / 1440) % 7;
+            const dayOrigin = Math.floor(ovStartWeek / 1440) * 1440;
+            const overlapStart = ovStartWeek - dayOrigin;
+            const overlapEnd = Math.min(1440, ovEndWeek - dayOrigin);
+
+            hardEntityPairs.add(pairBase);
+            const idKey = `${pairBase}|${day}`;
+            if (!seenHard.has(idKey)) {
+              seenHard.add(idKey);
+              hardConflicts.push({ day, a, b, overlapStart, overlapEnd, overlapMin });
+            }
+          } else if (buf > 0) {
+            const gap = circularGap(a.start, a.end, b.start, b.end);
+            if (gap >= 0 && gap < buf) {
+              const earlier = a.start <= b.start ? a : b;
+              const later = a.start <= b.start ? b : a;
+              const directGap = later.start - earlier.end;
+              const first = (directGap >= 0 && directGap === gap) ? earlier : later;
+              const second = first === earlier ? later : earlier;
+              const warnKey = `${pairBase}|${first.day}|${gap}`;
+              if (!seenWarn.has(warnKey)) {
+                seenWarn.add(warnKey);
+                bufferWarnings.push({ day: first.day, a: first, b: second, gap, pairBase });
+              }
+            }
+          }
+        }
+      }
+
+      const filteredWarnings = bufferWarnings
+        .filter(w => !hardEntityPairs.has(w.pairBase))
+        .map(({ pairBase, ...rest }) => rest);
+
+      hardConflicts.sort((x, y) => x.day - y.day || x.overlapStart - y.overlapStart);
+      filteredWarnings.sort((x, y) => x.day - y.day || x.a.startMin - y.a.startMin);
+
+      return { hardConflicts, bufferWarnings: filteredWarnings };
+    }
+
+    function suggestSlots(goals, fixedEvents, existingSlots, bufferSettings) {
+      if (!Array.isArray(goals) || goals.length === 0) return [];
+      const buf = Math.max(0, Number(bufferSettings.bufferMin) || 0);
+      const placed = Array.isArray(existingSlots) ? [...existingSlots] : [];
+      const newlySuggested = [];
+
+      const orderedGoals = [...goals].sort((a, b) => (b.durationMin || 0) - (a.durationMin || 0));
+
+      for (const goal of orderedGoals) {
+        const dur = Math.max(15, Math.min(300, Number(goal.durationMin) || 45));
+        const targetCount = Math.max(1, Math.min(14, Number(goal.sessionsPerWeek) || 1));
+        const existingCount = placed.filter(s => s.goalId === goal.id).length;
+        const needed = Math.max(0, targetCount - existingCount);
+
+        for (let k = 0; k < needed; k++) {
+          const freeByDay = computeFreeWindows(fixedEvents, placed, bufferSettings, goals);
+          const candidateDays = [0, 1, 2, 3, 4, 5, 6].sort((d1, d2) => {
+            const g1 = placed.filter(s => s.day === d1 && s.goalId === goal.id).length;
+            const g2 = placed.filter(s => s.day === d2 && s.goalId === goal.id).length;
+            if (g1 !== g2) return g1 - g2;
+
+            const t1 = placed.filter(s => s.day === d1).length;
+            const t2 = placed.filter(s => s.day === d2).length;
+            if (t1 !== t2) return t1 - t2;
+
+            const f1 = freeByDay[d1].reduce((sum, w) => sum + (w.endMin - w.startMin), 0);
+            const f2 = freeByDay[d2].reduce((sum, w) => sum + (w.endMin - w.startMin), 0);
+            return f2 - f1;
+          });
+
+          let chosen = null;
+          for (const d of candidateDays) {
+            const wins = freeByDay[d].filter(w => (w.endMin - w.startMin) >= dur);
+            if (wins.length === 0) continue;
+
+            const scoredWins = wins.map(w => {
+              const aligned30 = Math.ceil(w.startMin / 30) * 30;
+              const aligned15 = Math.ceil(w.startMin / 15) * 15;
+              let sMin = w.startMin;
+              if (aligned30 + dur <= w.endMin) sMin = aligned30;
+              else if (aligned15 + dur <= w.endMin) sMin = aligned15;
+
+              let score = (w.endMin - w.startMin) / 60;
+              if (sMin >= 18 * 60 + 30 && sMin + dur <= 22 * 60) score += 5;
+              else if (sMin >= 8 * 60 && sMin + dur <= 17 * 60 + 30) score += 4;
+              else if (sMin >= 7 * 60 && sMin + dur <= 22 * 60 + 30) score += 2;
+              return { w, sMin, score };
+            }).sort((x, y) => y.score - x.score);
+
+            const best = scoredWins[0];
+            chosen = {
+              day: d,
+              startMin: best.sMin,
+              endMin: best.sMin + dur,
+              winSpan: best.w.endMin - best.w.startMin
+            };
+            break;
+          }
+
+          if (!chosen) break;
+
+          const slot = {
+            id: uid('slot'),
+            goalId: goal.id,
+            day: chosen.day,
+            startTime: fromMin(chosen.startMin),
+            endTime: fromMin(chosen.endMin),
+            note: goal.note || '',
+            status: 'suggested',
+            reason: `Trống ${chosen.winSpan}p · đã chừa ${buf}p nghỉ`
+          };
+          placed.push(slot);
+          newlySuggested.push(slot);
+        }
+      }
+
+      return newlySuggested;
+    }
+
+    function createInitialSeedData() {
+      const todayIdx = getTodayDayIdx();
+      const bufferSettings = {
+        sleepStart: '23:00',
+        sleepEnd: '06:00',
+        bufferMin: 30,
+        tonightTime: '20:00'
+      };
+
+      const fixedEvents = [
+        {
+          id: 'sample_ev_1',
+          title: '[Mẫu] Giải tích 1 (IUH)',
+          type: 'class',
+          day: 0,
+          scheduleScope: 'weekly',
+          startTime: '07:00',
+          endTime: '09:30',
+          note: 'Phòng X12.04 · Mang vở bài tập chương 2'
+        },
+        {
+          id: 'sample_ev_2',
+          title: '[Mẫu] Mạch điện & Cảm biến',
+          type: 'class',
+          day: 2,
+          scheduleScope: 'weekly',
+          startTime: '13:00',
+          endTime: '15:30',
+          note: 'Phòng thực hành H3 · Mang đồng hồ VOM'
+        },
+        {
+          id: 'sample_ev_3',
+          title: '[Mẫu] Tin học kỹ thuật',
+          type: 'class',
+          day: 4,
+          scheduleScope: 'weekly',
+          startTime: '07:30',
+          endTime: '10:00',
+          note: 'Mang laptop cài sẵn phần mềm mô phỏng'
+        },
+        {
+          id: 'sample_ev_4',
+          title: '[Mẫu] Ca làm thêm quán cà phê',
+          type: 'work',
+          day: 1,
+          scheduleScope: 'weekly',
+          startTime: '17:30',
+          endTime: '21:30',
+          note: 'Mặc đồng phục đen · Check-in trước 10 phút'
+        },
+        {
+          id: 'sample_ev_5',
+          title: '[Mẫu] Ca làm thêm cuối tuần',
+          type: 'work',
+          day: 5,
+          scheduleScope: 'weekly',
+          startTime: '16:00',
+          endTime: '21:30',
+          note: 'Chốt doanh thu cuối ca'
+        }
+      ];
+
+      if (!fixedEvents.some(ev => ev.day === todayIdx)) {
+        fixedEvents.push({
+          id: 'sample_ev_today',
+          title: '[Mẫu] Nhập môn Tự động hóa (IUH)',
+          type: 'class',
+          day: todayIdx,
+          scheduleScope: 'weekly',
+          startTime: '09:00',
+          endTime: '11:00',
+          note: 'Mang sổ ghi chép & kiểm tra hạn nộp bài'
+        });
+      }
+
+      const studyGoals = [
+        {
+          id: 'sample_goal_1',
+          title: '[Mẫu] Tiếng Đức A1',
+          durationMin: 45,
+          sessionsPerWeek: 3,
+          note: 'Từ vựng & nghe A1 (20p từ mới + 25p nghe)',
+          source: 'ai'
+        },
+        {
+          id: 'sample_goal_2',
+          title: '[Mẫu] Cơ bản PLC / Điều khiển',
+          durationMin: 60,
+          sessionsPerWeek: 2,
+          note: 'Đọc tài liệu & vẽ mạch ladder đơn giản',
+          source: 'ai'
+        }
+      ];
+
+      const approvedSlots = [];
+      const freeByDay = computeFreeWindows(fixedEvents, [], bufferSettings, studyGoals);
+      const todayFree = freeByDay[todayIdx] || [];
+      const firstGoodWin = todayFree.find(w => w.endMin - w.startMin >= 45 && w.startMin >= 480)
+        || todayFree.find(w => w.endMin - w.startMin >= 45);
+      if (firstGoodWin) {
+        const st = Math.ceil(firstGoodWin.startMin / 30) * 30;
+        const startM = st + 45 <= firstGoodWin.endMin ? st : firstGoodWin.startMin;
+        approvedSlots.push({
+          id: 'sample_slot_approved',
+          goalId: 'sample_goal_1',
+          day: todayIdx,
+          startTime: fromMin(startM),
+          endTime: fromMin(startM + 45),
+          note: 'Từ vựng & nghe A1 (20p từ mới + 25p nghe)',
+          status: 'approved',
+          reason: 'Buổi đã duyệt mẫu'
+        });
+      }
+
+      const suggested = suggestSlots(studyGoals, fixedEvents, approvedSlots, bufferSettings);
+
+      return {
+        fixedEvents,
+        studyGoals,
+        studySlots: [...approvedSlots, ...suggested],
+        bufferSettings,
+        reminderStates: {},
+        weeklyCheckin: createDefaultWeeklyCheckin(),
+        usingSampleData: true
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (
+            parsed &&
+            Array.isArray(parsed.fixedEvents) &&
+            Array.isArray(parsed.studyGoals) &&
+            Array.isArray(parsed.studySlots) &&
+            parsed.bufferSettings &&
+            typeof parsed.bufferSettings === 'object'
+          ) {
+            return {
+              fixedEvents: parsed.fixedEvents,
+              studyGoals: parsed.studyGoals,
+              studySlots: parsed.studySlots,
+              bufferSettings: {
+                sleepStart: parsed.bufferSettings.sleepStart || '23:00',
+                sleepEnd: parsed.bufferSettings.sleepEnd || '06:00',
+                bufferMin: Number.isFinite(Number(parsed.bufferSettings.bufferMin)) ? Number(parsed.bufferSettings.bufferMin) : 30,
+                tonightTime: parsed.bufferSettings.tonightTime || '20:00'
+              },
+              reminderStates: parsed.reminderStates && typeof parsed.reminderStates === 'object' ? parsed.reminderStates : {},
+              weeklyCheckin: normalizeWeeklyCheckin(parsed.weeklyCheckin),
+              usingSampleData: Boolean(parsed.usingSampleData)
+            };
+          }
+        }
+      } catch (err) {
+        console.warn('Error loading state:', err);
+      }
+      return createInitialSeedData();
+    }
+
+    let state = null;
+    state = loadState();
+    saveState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Error saving state:', err);
+      }
+    }
+
+    function getApprovedSlots() {
+      return state.studySlots.filter(s => s.status === 'approved');
+    }
+
+    function getSuggestedSlots() {
+      return state.studySlots.filter(s => s.status === 'suggested');
+    }
+
+    // =========================================================================
+    // WEEKLY SCHEDULE CHECK-IN REMINDER (T6 - CN, EXTERNAL NOTIFICATION FIRST)
+    // =========================================================================
+    let weeklyRemDraft = null;
+
+    function createDefaultWeeklyCheckin() {
+      return {
+        enabled: true,
+        days: [4, 5, 6],
+        time: '19:30',
+        lastSubmittedWeekKey: null,
+        snoozedUntilIso: null,
+        lastNotifiedDateKey: null
+      };
+    }
+
+    function normalizeWeeklyCheckin(raw) {
+      const def = createDefaultWeeklyCheckin();
+      if (!raw || typeof raw !== 'object') return def;
+      const validDays = Array.isArray(raw.days)
+        ? [...new Set(raw.days.map(Number).filter(d => d >= 0 && d <= 6))].sort((a, b) => a - b)
+        : [];
+      const timeValid = typeof raw.time === 'string' && /^\d{2}:\d{2}$/.test(raw.time);
+      return {
+        enabled: raw.enabled !== false,
+        days: validDays.length > 0 ? validDays : def.days,
+        time: timeValid ? raw.time : def.time,
+        lastSubmittedWeekKey: typeof raw.lastSubmittedWeekKey === 'string' ? raw.lastSubmittedWeekKey : null,
+        snoozedUntilIso: typeof raw.snoozedUntilIso === 'string' ? raw.snoozedUntilIso : null,
+        lastNotifiedDateKey: typeof raw.lastNotifiedDateKey === 'string' ? raw.lastNotifiedDateKey : null
+      };
+    }
+
+    function getNextWeekMondayDate(baseDate = new Date()) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const diff = 7 - getTodayDayIdx(d);
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getNextWeekMondayKey(baseDate = new Date()) {
+      return toDateKey(getNextWeekMondayDate(baseDate));
+    }
+
+    function formatShortVnDate(dateObj) {
+      return `${pad2(dateObj.getDate())}/${pad2(dateObj.getMonth() + 1)}`;
+    }
+
+    function formatWeeklyDaysShort(days) {
+      const sorted = [...new Set((days || [4, 5, 6]).map(Number))].sort((a, b) => a - b);
+      if (sorted.length === 3 && sorted[0] === 4 && sorted[1] === 5 && sorted[2] === 6) return 'T6–CN';
+      return sorted.map(d => DAY_SHORT[d]).join(', ');
+    }
+
+    function isWeeklyReminderWindow(now = new Date()) {
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+      if (!wc.enabled) return false;
+      return wc.days.includes(getTodayDayIdx(now));
+    }
+
+    function isWeeklyScheduleSubmittedForNextWeek(now = new Date()) {
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+      return wc.lastSubmittedWeekKey === getNextWeekMondayKey(now);
+    }
+
+    function shouldShowWeeklyReminderBanner(now = new Date()) {
+      if (!isWeeklyReminderWindow(now)) return false;
+      if (isWeeklyScheduleSubmittedForNextWeek(now)) return false;
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+      if (wc.snoozedUntilIso) {
+        const snoozeEnd = new Date(wc.snoozedUntilIso).getTime();
+        if (!isNaN(snoozeEnd) && now.getTime() < snoozeEnd) return false;
+      }
+      return true;
+    }
+
+    function markWeeklyScheduleSubmitted() {
+      state.weeklyCheckin = normalizeWeeklyCheckin(state.weeklyCheckin);
+      const nextMon = getNextWeekMondayDate();
+      state.weeklyCheckin.lastSubmittedWeekKey = toDateKey(nextMon);
+      state.weeklyCheckin.snoozedUntilIso = null;
+      saveState();
+      render();
+      showToast(`Đã chốt lịch tuần mới (từ ${formatShortVnDate(nextMon)}). Cuối tuần này app sẽ không nhắc nữa.`);
+    }
+
+    function resetWeeklyScheduleSubmitted() {
+      state.weeklyCheckin = normalizeWeeklyCheckin(state.weeklyCheckin);
+      state.weeklyCheckin.lastSubmittedWeekKey = null;
+      state.weeklyCheckin.snoozedUntilIso = null;
+      state.weeklyCheckin.lastNotifiedDateKey = null;
+      saveState();
+      render();
+      showToast('Đã bật lại nhắc gửi lịch tuần mới');
+    }
+
+    function snoozeWeeklyReminder(minutes = 120) {
+      state.weeklyCheckin = normalizeWeeklyCheckin(state.weeklyCheckin);
+      const target = new Date(Date.now() + minutes * 60000);
+      state.weeklyCheckin.snoozedUntilIso = target.toISOString();
+      saveState();
+      render();
+      showToast(`Tạm ẩn — sẽ nhắc lại lúc ${pad2(target.getHours())}:${pad2(target.getMinutes())}`);
+    }
+
+    function getNextWeeklyReminderDateTime(now = new Date()) {
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+      const [h, m] = wc.time.split(':').map(Number);
+      for (let offset = 0; offset <= 7; offset++) {
+        const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, h, m, 0, 0);
+        if (wc.days.includes(getTodayDayIdx(candidate))) {
+          if (offset > 0 || candidate.getTime() > now.getTime()) {
+            return candidate;
+          }
+        }
+      }
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, h, m, 0, 0);
+    }
+
+    function renderWeeklyCheckinBanner() {
+      const now = new Date();
+      const nextMon = getNextWeekMondayDate(now);
+      const nextMonLabel = formatShortVnDate(nextMon);
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+
+      if (shouldShowWeeklyReminderBanner(now)) {
+        return `
+          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300/90 shadow-xs space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-900 text-[10.5px] font-bold">${formatWeeklyDaysShort(wc.days)} · Chưa gửi lịch</span>
+                  <span class="text-[11px] font-semibold text-amber-800">${DAY_FULL[getTodayDayIdx(now)]}</span>
+                </div>
+                <div class="font-bold text-[14.5px] text-slate-900 leading-snug">Nhắc gửi lịch tuần mới (từ ${nextMonLabel})</div>
+                <p class="text-[12.5px] text-slate-700 mt-0.5 leading-snug">Bạn chưa gửi lịch học &amp; ca làm tuần sau. Gửi ngay để app kịp xếp giờ trống trước khi sang tuần mới nhé.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openScheduleImportModal()" class="tap-target rounded-xl bg-amber-600 text-white font-semibold text-[13.5px] active:scale-[0.98] transition">
+                Gửi lịch ngay
+              </button>
+              <button type="button" onclick="openWeeklyReminderModal()" class="tap-target rounded-xl bg-white border border-amber-300 text-amber-900 font-semibold text-[13px] active:scale-[0.98] transition">
+                Nhắc ngoài máy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-0.5 px-1 text-[12px] font-semibold">
+              <button type="button" onclick="markWeeklyScheduleSubmitted()" class="text-emerald-700 hover:text-emerald-800 py-0.5">✓ Đã gửi lịch rồi</button>
+              <button type="button" onclick="snoozeWeeklyReminder(120)" class="text-slate-600 hover:text-slate-800 py-0.5">Nhắc lại sau 2 giờ</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (activeTab === 'week' && isWeeklyReminderWindow(now) && isWeeklyScheduleSubmittedForNextWeek(now)) {
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[12px] font-medium">
+            <span>✓ Đã chốt lịch tuần mới (từ ${nextMonLabel}) — cuối tuần này không nhắc nữa.</span>
+            <button type="button" onclick="resetWeeklyScheduleSubmitted()" class="shrink-0 font-bold text-emerald-900 underline">Bật lại</button>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function appendWeeklyReminderVEvent(lines, dtStamp, tz, now = new Date()) {
+      const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+      const startObj = getNextWeeklyReminderDateTime(now);
+      const endObj = new Date(startObj.getTime() + 15 * 60000);
+      const fmtObj = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+      const byDayStr = wc.days.map(d => ICS_BYDAY[d]).join(',');
+
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:weekly-checkin-student-time@student-time.local');
+      lines.push(`DTSTAMP:${dtStamp}`);
+      lines.push(`DTSTART;TZID=${tz}:${fmtObj(startObj)}`);
+      lines.push(`DTEND;TZID=${tz}:${fmtObj(endObj)}`);
+      lines.push(`RRULE:FREQ=WEEKLY;BYDAY=${byDayStr}`);
+      lines.push(foldIcsLine('SUMMARY:Nhắc gửi lịch học & ca làm tuần mới'));
+      lines.push(foldIcsLine('DESCRIPTION:Bạn nhớ chụp ảnh thời khóa biểu và lịch làm thêm tuần tới rồi gửi vào Student Time / AI nhé! Nếu đã gửi rồi thì bỏ qua thông báo này.'));
+      lines.push('BEGIN:VALARM');
+      lines.push('TRIGGER:PT0M');
+      lines.push('ACTION:DISPLAY');
+      lines.push(foldIcsLine('DESCRIPTION:Chưa gửi lịch tuần mới? Mở Student Time để cập nhật trước thứ 2 nhé!'));
+      lines.push('END:VALARM');
+      lines.push('END:VEVENT');
+    }
+
+    function generateWeeklyCheckinIcs() {
+      const tz = 'Asia/Ho_Chi_Minh';
+      const now = new Date();
+      const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Student Time//Weekly Check-in//VI',
+        'CALSCALE:GREGORIAN',
+        `X-WR-TIMEZONE:${tz}`,
+        'BEGIN:VTIMEZONE',
+        `TZID:${tz}`,
+        'BEGIN:STANDARD',
+        'DTSTART:19700101T000000',
+        'TZOFFSETFROM:+0700',
+        'TZOFFSETTO:+0700',
+        'TZNAME:ICT',
+        'END:STANDARD',
+        'END:VTIMEZONE'
+      ];
+      appendWeeklyReminderVEvent(lines, dtStamp, tz, now);
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    function downloadWeeklyCheckinIcs() {
+      const text = generateWeeklyCheckinIcs();
+      const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nhac-gui-lich-t6-cn.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file nhắc ngoài màn hình khóa (nhac-gui-lich-t6-cn.ics)');
+    }
+
+    function copyWeeklyReminderForShortcut() {
+      const nextDt = getNextWeeklyReminderDateTime(new Date());
+      const nextMonLabel = formatShortVnDate(getNextWeekMondayDate(new Date()));
+      const dueStr = `${nextDt.getFullYear()}-${pad2(nextDt.getMonth() + 1)}-${pad2(nextDt.getDate())} ${pad2(nextDt.getHours())}:${pad2(nextDt.getMinutes())}`;
+      const payload = {
+        app: 'StudentTime',
+        exportedAt: new Date().toISOString(),
+        timezone: 'Asia/Ho_Chi_Minh',
+        reminders: [
+          {
+            title: `Gửi lịch học & ca làm tuần mới (từ ${nextMonLabel})`,
+            dueDate: dueStr,
+            note: 'Chụp ảnh thời khóa biểu và lịch làm thêm gửi vào AI / Student Time trước khi bắt đầu tuần mới.',
+            type: 'Nhắc gửi lịch'
+          }
+        ]
+      };
+      copyTextReliable(JSON.stringify(payload, null, 2), 'Đã sao chép lời nhắc gửi lịch cho Phím tắt iPhone');
+    }
+
+    function getNotificationPermissionState() {
+      try {
+        if (typeof Notification === 'undefined') return 'unsupported';
+        return Notification.permission;
+      } catch (e) {
+        return 'unsupported';
+      }
+    }
+
+    function requestBrowserNotificationPermission() {
+      try {
+        if (typeof Notification === 'undefined') {
+          showToast('Thiết bị/trình duyệt này chưa hỗ trợ thông báo web — hãy dùng cách Lịch iPhone (.ics)');
+          return;
+        }
+        const result = Notification.requestPermission();
+        if (result && typeof result.then === 'function') {
+          result.then(perm => {
+            if (perm === 'granted') {
+              showToast('Đã bật thông báo ngoài trình duyệt!');
+              maybeFireExternalWeeklyNotification(true);
+            } else if (perm === 'denied') {
+              showToast('Bạn đã chặn thông báo — hãy bật lại trong Cài đặt trình duyệt hoặc dùng Lịch iPhone (.ics)');
+            }
+            if (weeklyRemDraft) renderWeeklyReminderModal();
+          }).catch(() => {
+            showToast('Không xin quyền được trong khung xem thử này — hãy dùng cách Lịch iPhone (.ics)');
+          });
+        }
+      } catch (e) {
+        showToast('Không bật được thông báo web — hãy dùng cách Lịch iPhone (.ics)');
+      }
+    }
+
+    function maybeFireExternalWeeklyNotification(forceTest = false) {
+      try {
+        if (typeof Notification === 'undefined' || Notification.permission !== 'granted') {
+          if (forceTest) showToast('Chưa bật quyền thông báo web — bấm "Bật thông báo trên máy" trước');
+          return;
+        }
+        const now = new Date();
+        const wc = normalizeWeeklyCheckin(state.weeklyCheckin);
+        const nextMonLabel = formatShortVnDate(getNextWeekMondayDate(now));
+        const bodyText = `Bạn chưa gửi lịch học & ca làm cho tuần từ ${nextMonLabel}. Chạm để mở app cập nhật nhé!`;
+
+        if (forceTest) {
+          new Notification('Nhắc gửi lịch tuần mới (Thử)', {
+            body: bodyText,
+            tag: 'student-time-weekly-checkin-test'
+          });
+          showToast('Đã gửi thử thông báo bên ngoài!');
+          return;
+        }
+
+        if (!shouldShowWeeklyReminderBanner(now)) return;
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        if (nowMin < toMin(wc.time)) return;
+        const todayKey = toDateKey(now);
+        if (wc.lastNotifiedDateKey === todayKey) return;
+
+        new Notification('Quên gửi lịch tuần mới rồi!', {
+          body: bodyText,
+          tag: 'student-time-weekly-checkin'
+        });
+        state.weeklyCheckin.lastNotifiedDateKey = todayKey;
+        saveState();
+      } catch (err) {
+        if (forceTest) {
+          showToast('Khung xem thử không cho bắn thông báo hệ thống — hãy dùng file Lịch iPhone (.ics)');
+        }
+      }
+    }
+
+    function openWeeklyReminderModal() {
+      weeklyRemDraft = normalizeWeeklyCheckin(state.weeklyCheckin);
+      renderWeeklyReminderModal();
+    }
+
+    function toggleWeeklyRemDay(dayIdx) {
+      if (!weeklyRemDraft) return;
+      if (weeklyRemDraft.days.includes(dayIdx)) {
+        if (weeklyRemDraft.days.length > 1) {
+          weeklyRemDraft.days = weeklyRemDraft.days.filter(d => d !== dayIdx);
+        }
+      } else {
+        weeklyRemDraft.days = [...weeklyRemDraft.days, dayIdx].sort((a, b) => a - b);
+      }
+      renderWeeklyReminderModal();
+    }
+
+    function saveWeeklyReminderSettings() {
+      if (!weeklyRemDraft) return;
+      state.weeklyCheckin = normalizeWeeklyCheckin(weeklyRemDraft);
+      saveState();
+      render();
+      renderWeeklyReminderModal();
+      showToast(`Đã lưu lịch nhắc (${formatWeeklyDaysShort(state.weeklyCheckin.days)} lúc ${state.weeklyCheckin.time})`);
+    }
+
+    function renderWeeklyReminderModal() {
+      if (!weeklyRemDraft) weeklyRemDraft = normalizeWeeklyCheckin(state.weeklyCheckin);
+      const d = weeklyRemDraft;
+      const nextMonLabel = formatShortVnDate(getNextWeekMondayDate(new Date()));
+      const submitted = isWeeklyScheduleSubmittedForNextWeek(new Date());
+      const perm = getNotificationPermissionState();
+      const permBadge = perm === 'granted'
+        ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Đã bật</span>'
+        : perm === 'denied'
+          ? '<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">Đang bị chặn</span>'
+          : perm === 'unsupported'
+            ? '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[11px] font-bold">Không hỗ trợ</span>'
+            : '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">Chưa bật</span>';
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[17px] font-bold text-slate-900">Nhắc gửi lịch tuần mới</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 ${submitted ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
+            <div class="min-w-0">
+              <div class="text-[12px] font-semibold ${submitted ? 'text-emerald-800' : 'text-amber-800'}">Tuần mới từ ${nextMonLabel}</div>
+              <div class="text-[14px] font-bold ${submitted ? 'text-emerald-900' : 'text-amber-900'}">${submitted ? 'Đã xác nhận gửi lịch' : 'Chưa gửi lịch tuần mới'}</div>
+            </div>
+            ${submitted
+              ? `<button type="button" onclick="resetWeeklyScheduleSubmitted(); renderWeeklyReminderModal()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-[12px] font-semibold">Bật nhắc lại</button>`
+              : `<button type="button" onclick="markWeeklyScheduleSubmitted(); renderWeeklyReminderModal()" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[12px] font-semibold">Đã gửi rồi</button>`
+            }
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-bold text-slate-800">Tự động nhắc trong app</span>
+              <button type="button" onclick="weeklyRemDraft.enabled=!weeklyRemDraft.enabled; renderWeeklyReminderModal()" class="px-3 py-1 rounded-full text-[12px] font-bold ${d.enabled ? 'bg-[#007AFF] text-white' : 'bg-slate-200 text-slate-600'}">${d.enabled ? 'Đang bật' : 'Đang tắt'}</button>
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-600 mb-1">Các ngày nhắc (mặc định T6–CN)</label>
+              <div class="grid grid-cols-7 gap-1">
+                ${[0,1,2,3,4,5,6].map(idx => {
+                  const sel = d.days.includes(idx);
+                  return `<button type="button" onclick="toggleWeeklyRemDay(${idx})" class="h-9 rounded-xl text-[12px] font-semibold transition ${sel ? 'bg-amber-500 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${DAY_SHORT[idx]}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="flex items-end gap-2">
+              <div class="flex-1">
+                <label class="block text-[11.5px] font-semibold text-slate-600 mb-1">Giờ thông báo</label>
+                <input type="time" value="${d.time}" onchange="weeklyRemDraft.time=this.value" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-[15px] tabular-nums outline-none" />
+              </div>
+              <button type="button" onclick="saveWeeklyReminderSettings()" class="tap-target px-4 rounded-xl bg-slate-900 text-white font-semibold text-[13.5px] active:scale-95 transition">Lưu giờ nhắc</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#EFF6FF] border border-blue-200/90 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-bold text-slate-900">Cách 1: Báo ngoài màn hình khóa iPhone</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10.5px] font-bold">Khuyên dùng</span>
+            </div>
+            <p class="text-[12px] text-slate-700 leading-relaxed">
+              Cài <strong>1 lần duy nhất</strong> vào Lịch iPhone — máy tự hiện thông báo <em>"Nhắc gửi lịch học &amp; ca làm tuần mới"</em> đúng <strong>${d.time}</strong> các ngày <strong>${formatWeeklyDaysShort(d.days)}</strong> kể cả khi bạn tắt app hay khóa máy.
+            </p>
+            <button type="button" onclick="saveWeeklyReminderSettings(); downloadWeeklyCheckinIcs()" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[14px] active:scale-[0.98] transition">
+              Tải lịch nhắc iPhone (${formatWeeklyDaysShort(d.days)} · ${d.time})
+            </button>
+            <button type="button" onclick="copyWeeklyReminderForShortcut()" class="tap-target w-full rounded-xl bg-white border border-blue-200 text-[#007AFF] font-semibold text-[13px] active:scale-[0.98] transition">
+              Copy nhắc cho Phím tắt Lời nhắc
+            </button>
+            <p class="text-[11.5px] text-slate-600 leading-snug">
+              Mở file vừa tải trên iPhone → bấm <strong>Thêm</strong> là xong. Khi nào bạn đã gửi lịch rồi thì chỉ cần gạt bỏ thông báo đó đi.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-bold text-slate-900">Cách 2: Thông báo trên trình duyệt</span>
+              ${permBadge}
+            </div>
+            <p class="text-[12px] text-slate-600 leading-snug">
+              Hiện bảng thông báo bên ngoài máy khi đến giờ (trên iPhone cần thêm app ra Màn hình chính trước; ổn định nhất trên máy tính).
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="requestBrowserNotificationPermission()" class="tap-target rounded-xl bg-white border border-slate-200 text-slate-800 font-semibold text-[12.5px] active:scale-95 transition">Bật thông báo</button>
+              <button type="button" onclick="maybeFireExternalWeeklyNotification(true)" class="tap-target rounded-xl bg-white border border-slate-200 text-[#007AFF] font-semibold text-[12.5px] active:scale-95 transition">Bắn thử ngay</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // TOAST & DESKTOP FRAME
+    // =========================================================================
+    function showToast(message, actionLabel = null, onAction = null, durationMs = 2800) {
+      const container = document.getElementById('toast-container');
+      container.innerHTML = '';
+      clearTimeout(toastTimer);
+
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto toast-anim flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-[13.5px] font-medium shadow-lg max-w-full';
+      el.innerHTML = `<span class="leading-snug">${escapeHtml(message)}</span>`;
+
+      if (actionLabel && typeof onAction === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-white/15 text-sky-300 font-semibold text-[13px] active:scale-95 transition';
+        btn.textContent = actionLabel;
+        btn.onclick = () => {
+          container.innerHTML = '';
+          onAction();
+        };
+        el.appendChild(btn);
+      }
+
+      container.appendChild(el);
+      toastTimer = setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, durationMs);
+    }
+
+    function toggleDesktopFrame() {
+      desktopFullscreen = !desktopFullscreen;
+      document.body.classList.toggle('desktop-fullscreen', desktopFullscreen);
+      document.getElementById('frame-toggle-label').textContent = desktopFullscreen ? 'Khung iPhone' : 'Toàn màn hình';
+    }
+
+    // =========================================================================
+    // TAB SWITCHING & MAIN RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      render();
+      const scroller = document.getElementById('main-content');
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function render() {
+      const titles = {
+        today: 'Hôm nay',
+        week: 'Lịch tuần',
+        goals: 'Mục tiêu'
+      };
+      document.getElementById('header-title').textContent = titles[activeTab] || 'Student Time';
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === activeTab;
+        btn.classList.toggle('text-[#007AFF]', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+      });
+
+      const sampleBannerHtml = state.usingSampleData && !sampleBannerDismissed
+        ? `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-[12px] font-medium">
+            <button type="button" onclick="openSettingsModal()" class="text-left flex-1 leading-snug">
+              Đang dùng dữ liệu mẫu để xem thử — nhấn để chỉnh hoặc xóa trắng.
+            </button>
+            <button type="button" onclick="dismissSampleBanner()" aria-label="Ẩn thông báo" class="w-6 h-6 shrink-0 rounded-full hover:bg-amber-100 flex items-center justify-center font-bold">×</button>
+          </div>`
+        : '';
+
+      let content = '';
+      if (activeTab === 'today') content = renderTodayTab();
+      else if (activeTab === 'week') content = renderWeekTab();
+      else content = renderGoalsTab();
+
+      document.getElementById('main-content').innerHTML = sampleBannerHtml + content;
+    }
+
+    function dismissSampleBanner() {
+      sampleBannerDismissed = true;
+      render();
+    }
+
+    // =========================================================================
+    // QUEUE & TIMELINE BUILDER (T6)
+    // =========================================================================
+    function getItemsForDay(dayIdx, dateObj) {
+      const dateStr = toDateKey(dateObj);
+      const approved = getApprovedSlots();
+      const segs = [];
+
+      for (const ev of state.fixedEvents) {
+        if (ev.scheduleScope === 'date' && ev.dateStr) {
+          const evDate = new Date(ev.dateStr + 'T00:00:00');
+          const nextDate = new Date(evDate);
+          nextDate.setDate(nextDate.getDate() + 1);
+          const expanded = expandToWeekSegments(getTodayDayIdx(evDate), toMin(ev.startTime), toMin(ev.endTime), {
+            sourceType: 'fixed',
+            eventType: ev.type,
+            id: ev.id,
+            title: ev.title,
+            note: ev.note || '',
+            raw: ev
+          });
+          for (const s of expanded) {
+            const segDateKey = s.isContinuation ? toDateKey(nextDate) : ev.dateStr;
+            if (segDateKey === dateStr) segs.push(s);
+          }
+        } else {
+          const expanded = expandToWeekSegments(ev.day, toMin(ev.startTime), toMin(ev.endTime), {
+            sourceType: 'fixed',
+            eventType: ev.type,
+            id: ev.id,
+            title: ev.title,
+            note: ev.note || '',
+            raw: ev
+          });
+          for (const s of expanded) {
+            if (s.day === dayIdx) segs.push(s);
+          }
+        }
+      }
+
+      for (const sl of approved) {
+        if (sl.day !== dayIdx) continue;
+        const goal = state.studyGoals.find(g => g.id === sl.goalId);
+        const expanded = expandToWeekSegments(sl.day, toMin(sl.startTime), toMin(sl.endTime), {
+          sourceType: 'study',
+          eventType: 'study',
+          id: sl.id,
+          goalId: sl.goalId,
+          title: goal ? goal.title : 'Tự học',
+          note: sl.note || (goal ? goal.note : ''),
+          raw: sl
+        });
+        for (const s of expanded) {
+          if (s.day === dayIdx) segs.push(s);
+        }
+      }
+
+      segs.sort((a, b) => a.startMin - b.startMin);
+      return segs.map(seg => {
+        const daySegKey = seg.isContinuation ? 'cont' : 'main';
+        const rKey = `${dateStr}_${seg.id}_${daySegKey}`;
+        const rState = state.reminderStates[rKey] || { status: 'pending' };
+        return { ...seg, dateKey: dateStr, rKey, rState };
+      });
+    }
+
+    function buildReminderQueue(selectedDate) {
+      const todayIdx = getTodayDayIdx();
+      const selIdx = getTodayDayIdx(selectedDate);
+      const isViewingToday = toDateKey(selectedDate) === toDateKey(new Date());
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      const todayItems = getItemsForDay(selIdx, selectedDate).map(it => ({ ...it, isTomorrow: false }));
+      const doneItems = todayItems.filter(it => it.rState.status === 'done');
+      let activeItems = todayItems.filter(it => it.rState.status !== 'done');
+
+      activeItems.sort((a, b) => {
+        const aTime = a.rState.status === 'snoozed' && a.rState.snoozedUntilIso
+          ? new Date(a.rState.snoozedUntilIso).getTime()
+          : new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), Math.floor(a.startMin / 60), a.startMin % 60).getTime();
+        const bTime = b.rState.status === 'snoozed' && b.rState.snoozedUntilIso
+          ? new Date(b.rState.snoozedUntilIso).getTime()
+          : new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), Math.floor(b.startMin / 60), b.startMin % 60).getTime();
+        return aTime - bTime;
+      });
+
+      if (isViewingToday && activeItems.length < 3) {
+        const tmr = new Date(selectedDate);
+        tmr.setDate(tmr.getDate() + 1);
+        const tmrIdx = getTodayDayIdx(tmr);
+        const tmrItems = getItemsForDay(tmrIdx, tmr)
+          .filter(it => it.rState.status !== 'done')
+          .map(it => ({ ...it, isTomorrow: true }));
+        for (const tIt of tmrItems) {
+          if (activeItems.length >= 5) break;
+          activeItems.push(tIt);
+        }
+      }
+
+      return {
+        queue: activeItems.slice(0, 5),
+        totalActive: activeItems.length,
+        doneItems,
+        allTodayItems: todayItems,
+        isViewingToday,
+        nowMin,
+        todayIdx
+      };
+    }
+
+    function getItemBadgeStyle(eventType) {
+      if (eventType === 'class') return { label: 'Học', cls: 'bg-[#EFF6FF] text-[#2563EB]', bar: 'bg-[#2563EB]' };
+      if (eventType === 'work') return { label: 'Làm', cls: 'bg-[#FFFBEB] text-[#D97706]', bar: 'bg-[#D97706]' };
+      return { label: 'Tự học', cls: 'bg-[#ECFDF5] text-[#059669]', bar: 'bg-[#059669]' };
+    }
+
+    function getStatusPill(item, isViewingToday, nowMin) {
+      if (item.isTomorrow) return { label: 'Ngày mai', cls: 'bg-slate-100 text-slate-600' };
+      if (item.rState.status === 'snoozed' && item.rState.snoozedUntilIso) {
+        const d = new Date(item.rState.snoozedUntilIso);
+        return { label: `Đã dời → ${pad2(d.getHours())}:${pad2(d.getMinutes())}`, cls: 'bg-amber-50 text-amber-700' };
+      }
+      if (!isViewingToday) return null;
+      if (nowMin >= item.startMin && nowMin < item.endMin) return { label: 'Đang diễn ra', cls: 'bg-blue-50 text-blue-700' };
+      if (nowMin >= item.endMin) return { label: 'Quá giờ', cls: 'bg-red-50 text-red-700' };
+      return { label: 'Sắp tới', cls: 'bg-emerald-50 text-emerald-700' };
+    }
+
+    // =========================================================================
+    // TAB 1: HÔM NAY (T6 + T8)
+    // =========================================================================
+    function renderTodayTab() {
+      const todayIdx = getTodayDayIdx();
+      const selDate = getDateForWeekdayOffset(selectedDayIdx);
+      const { hardConflicts, bufferWarnings } = detectConflicts(state.fixedEvents, getApprovedSlots(), state.bufferSettings.bufferMin);
+      const dayConflicts = hardConflicts.filter(c => c.day === selectedDayIdx);
+      const { queue, doneItems, allTodayItems, isViewingToday, nowMin } = buildReminderQueue(selDate);
+
+      const pillsHtml = [0, 1, 2, 3, 4, 5, 6].map(d => {
+        const isSel = d === selectedDayIdx;
+        const isToday = d === todayIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectTodayDay(${d})"
+            class="shrink-0 relative min-w-[44px] h-11 rounded-xl font-semibold text-[13px] transition active:scale-95 flex flex-col items-center justify-center ${
+              isSel ? 'bg-[#007AFF] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200/80'
+            }"
+          >
+            <span>${DAY_SHORT[d]}</span>
+            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSel ? 'bg-white' : 'bg-[#007AFF]'}"></span>` : '<span class="h-1.5 mt-0.5"></span>'}
+          </button>
+        `;
+      }).join('');
+
+      const conflictBannerHtml = dayConflicts.length > 0 ? `
+        <div class="p-3 rounded-2xl bg-[#FEF2F2] border border-red-200 text-[#DC2626] space-y-1.5">
+          <div class="text-[13.5px] font-bold flex items-center gap-1.5">
+            <span>⚠️</span> Phát hiện ${dayConflicts.length} cặp trùng lịch hôm nay
+          </div>
+          ${dayConflicts.map(c => `
+            <div class="flex items-center justify-between gap-2 text-[12.5px] bg-white/70 rounded-xl px-2.5 py-1.5">
+              <span class="min-w-0 leading-snug">
+                <strong>${escapeHtml(c.a.title)}</strong> trùng <strong>${escapeHtml(c.b.title)}</strong>
+                <span class="tabular-nums">(${fromMin(c.overlapStart)}–${fromMin(c.overlapEnd)}, ${c.overlapMin}p)</span>
+              </span>
+              <button type="button" onclick="openEditItemBySegment('${c.a.sourceType}','${c.a.id}')" class="shrink-0 px-2 py-1 rounded-lg bg-red-100 text-red-700 font-semibold text-[11.5px]">Sửa</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const queueCardsHtml = queue.length > 0 ? queue.map(item => {
+        const badge = getItemBadgeStyle(item.eventType);
+        const pill = getStatusPill(item, isViewingToday, nowMin);
+        const timeStr = item.isOvernightStart
+          ? `${fromMin(item.startMin)}–${fromMin(item.fullEndMin)} (+1)`
+          : item.isContinuation
+            ? `00:00–${fromMin(item.endMin)} (từ ${DAY_SHORT[item.originDay]})`
+            : `${fromMin(item.startMin)}–${fromMin(item.endMin)}`;
+
+        return `
+          <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${badge.cls}">${badge.label}</span>
+                  ${pill ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums ${pill.cls}">${pill.label}</span>` : ''}
+                </div>
+                <div class="font-semibold text-[15px] text-slate-900 leading-snug">${escapeHtml(item.title)}</div>
+              </div>
+              <span class="shrink-0 text-[12px] font-semibold text-slate-700 bg-white border border-slate-200/80 rounded-lg px-2 py-1 tabular-nums">${timeStr}</span>
+            </div>
+
+            ${item.note ? `
+              <div class="text-[12.5px] text-slate-600 bg-white/90 border border-slate-200/60 rounded-xl px-2.5 py-2 leading-snug">
+                ${escapeHtml(item.note)}
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="markReminderDone('${escapeHtml(item.rKey)}')"
+                class="tap-target rounded-xl bg-[#059669] text-white font-semibold text-[14px] flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Hoàn thành
+              </button>
+              <button
+                type="button"
+                onclick="openSnoozeSheet('${escapeJsArg(item.rKey)}', '${escapeJsArg(item.title)}', ${item.startMin}, ${item.isTomorrow ? 'true' : 'false'})"
+                class="tap-target rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80 font-semibold text-[13.5px] flex items-center justify-center gap-1 active:scale-[0.98] transition"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Bỏ qua / Dời giờ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') : `
+        <div class="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-5 text-center">
+          <div class="text-[14px] font-semibold text-slate-700">Chưa còn việc nào trong hàng đợi</div>
+          <p class="text-[12.5px] text-slate-500 mt-1">Tất cả nhắc nhở hôm nay đã xong hoặc bạn chưa thêm lịch.</p>
+          <button type="button" onclick="openFixedEventModal(null, ${selectedDayIdx})" class="mt-3 px-4 py-2 rounded-xl bg-[#007AFF] text-white text-[13px] font-semibold">+ Thêm lịch nhanh</button>
+        </div>
+      `;
+
+      const doneSectionHtml = doneItems.length > 0 ? `
+        <div class="pt-1">
+          <button type="button" onclick="toggleCompletedQueue()" class="text-[12.5px] font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1 py-1">
+            <span>${showCompletedQueue ? '▾' : '▸'}</span>
+            Đã hoàn thành (${doneItems.length})
+          </button>
+          ${showCompletedQueue ? `
+            <div class="mt-1.5 space-y-1.5">
+              ${doneItems.map(d => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100/90 text-slate-500 text-[13px]">
+                  <div class="min-w-0 truncate line-through">${escapeHtml(d.title)}</div>
+                  <button type="button" onclick="restoreReminder('${escapeHtml(d.rKey)}')" class="shrink-0 text-[12px] font-semibold text-[#007AFF] px-2 py-1">Khôi phục</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      const conflictedIds = new Set();
+      for (const c of dayConflicts) {
+        conflictedIds.add(c.a.sourceType + c.a.id);
+        conflictedIds.add(c.b.sourceType + c.b.id);
+      }
+      const warnedIds = new Set();
+      for (const w of bufferWarnings) {
+        if (w.day === selectedDayIdx) {
+          warnedIds.add(w.a.sourceType + w.a.id);
+          warnedIds.add(w.b.sourceType + w.b.id);
+        }
+      }
+
+      const timelineHtml = allTodayItems.length > 0 ? allTodayItems.map(item => {
+        const badge = getItemBadgeStyle(item.eventType);
+        const keyId = item.sourceType + item.id;
+        const isConflict = conflictedIds.has(keyId);
+        const isWarn = !isConflict && warnedIds.has(keyId);
+        const isDone = item.rState.status === 'done';
+        const timeMain = fromMin(item.startMin);
+        const timeSub = item.isOvernightStart ? `${fromMin(item.fullEndMin)}+1` : fromMin(item.endMin);
+
+        return `
+          <div
+            onclick="openEditItemBySegment('${item.sourceType}','${item.id}')"
+            class="ios-card p-3 flex items-stretch gap-3 cursor-pointer active:scale-[0.99] transition ${isConflict ? 'border-red-300 bg-[#FEF2F2]/60' : ''} ${isDone ? 'opacity-65' : ''}"
+          >
+            <div class="w-12 shrink-0 flex flex-col justify-between text-right tabular-nums py-0.5">
+              <span class="text-[13px] font-bold text-slate-900">${timeMain}</span>
+              <span class="text-[11px] font-medium text-slate-500">${timeSub}</span>
+            </div>
+            <div class="w-1 rounded-full shrink-0 ${isConflict ? 'bg-[#DC2626]' : badge.bar}"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold ${badge.cls}">${badge.label}</span>
+                ${item.isContinuation ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-amber-50 text-amber-700">Từ ca ${DAY_SHORT[item.originDay]}</span>` : ''}
+                ${isConflict ? '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[#FEF2F2] text-[#DC2626]">Trùng lịch</span>' : ''}
+                ${isWarn ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[#FFFBEB] text-[#B45309]">Sát giờ (&lt;${state.bufferSettings.bufferMin}p)</span>` : ''}
+                ${isDone ? '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-emerald-50 text-emerald-700">Đã xong</span>' : ''}
+              </div>
+              <div class="font-semibold text-[14.5px] text-slate-900 ${isDone ? 'line-through' : ''}">${escapeHtml(item.title)}</div>
+              ${item.note ? `<p class="text-[12.5px] text-slate-600 mt-1 leading-snug">${escapeHtml(item.note)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('') : `
+        <div class="ios-card p-5 text-center text-[13.5px] text-slate-500">
+          Chưa có lịch nào trong ngày ${DAY_FULL[selectedDayIdx]}.
+        </div>
+      `;
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-[13.5px] font-semibold text-slate-600">${formatVietnameseDate(selDate)}</span>
+            <button type="button" onclick="openFixedEventModal(null, ${selectedDayIdx})" class="text-[13px] font-semibold text-[#007AFF] px-2 py-1">+ Thêm lịch</button>
+          </div>
+          <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">${pillsHtml}</div>
+        </div>
+
+        ${renderWeeklyCheckinBanner()}
+        ${conflictBannerHtml}
+
+        <section class="ios-card p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-[16px] font-bold text-slate-900">Hàng đợi nhắc nhở</h2>
+              <p class="text-[12px] text-slate-500 tabular-nums mt-0.5">${queue.length}/5 việc đang chờ · Đã xong ${doneItems.length}</p>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">3–5 việc</span>
+          </div>
+
+          <div class="space-y-2.5">${queueCardsHtml}</div>
+
+          ${doneSectionHtml}
+
+          <button
+            type="button"
+            onclick="openRemindersExportModal()"
+            class="tap-target w-full rounded-xl bg-[#EFF6FF] text-[#007AFF] font-semibold text-[13.5px] border border-blue-200/70 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+            Gửi 3–5 việc sang Lời nhắc iPhone
+          </button>
+        </section>
+
+        <section class="space-y-2.5 pt-1">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[16px] font-bold text-slate-900">Dòng thời gian trong ngày</h2>
+            <button type="button" onclick="openFixedEventModal(null, ${selectedDayIdx})" class="text-[12.5px] font-semibold text-[#007AFF]">+ Thêm lịch nhanh</button>
+          </div>
+          <div class="space-y-2">${timelineHtml}</div>
+          <div class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-200/60 text-slate-600 text-[12px] font-medium tabular-nums">
+            <span>🌙</span> Giờ ngủ bảo vệ: ${state.bufferSettings.sleepStart}–${state.bufferSettings.sleepEnd} · Nghỉ chuyển tiếp ${state.bufferSettings.bufferMin} phút
+          </div>
+        </section>
+      `;
+    }
+
+    function selectTodayDay(dayIdx) {
+      selectedDayIdx = dayIdx;
+      render();
+    }
+
+    function toggleCompletedQueue() {
+      showCompletedQueue = !showCompletedQueue;
+      render();
+    }
+
+    function markReminderDone(rKey) {
+      const prev = state.reminderStates[rKey] ? { ...state.reminderStates[rKey] } : null;
+      state.reminderStates[rKey] = {
+        status: 'done',
+        completedAt: new Date().toISOString()
+      };
+      saveState();
+      render();
+
+      clearTimeout(undoTimer);
+      showToast('Đã đánh dấu hoàn thành', 'Hoàn tác', () => {
+        if (prev) state.reminderStates[rKey] = prev;
+        else delete state.reminderStates[rKey];
+        saveState();
+        render();
+      }, 5000);
+    }
+
+    function restoreReminder(rKey) {
+      delete state.reminderStates[rKey];
+      saveState();
+      render();
+      showToast('Đã khôi phục công việc vào hàng đợi');
+    }
+
+    // =========================================================================
+    // TAB 2: TUẦN (T3 + T7)
+    // =========================================================================
+    function renderWeekTab() {
+      const todayIdx = getTodayDayIdx();
+      const approved = getApprovedSlots();
+      const suggested = getSuggestedSlots();
+      const { hardConflicts, bufferWarnings } = detectConflicts(state.fixedEvents, approved, state.bufferSettings.bufferMin);
+
+      const conflictSummaryHtml = hardConflicts.length > 0 ? `
+        <div class="p-3.5 rounded-2xl bg-[#FEF2F2] border border-red-200 text-[#DC2626] space-y-2">
+          <div class="font-bold text-[14px] flex items-center gap-1.5">
+            <span>⚠️</span> Phát hiện ${hardConflicts.length} cặp lịch trùng nhau trong tuần
+          </div>
+          <p class="text-[12px] text-red-700">Ứng dụng giữ nguyên tất cả, không tự xóa. Vui lòng tự chọn sửa buổi phù hợp.</p>
+          <div class="space-y-1.5">
+            ${hardConflicts.map(c => `
+              <div class="flex items-center justify-between gap-2 bg-white/80 rounded-xl px-2.5 py-2 text-[12.5px]">
+                <div class="min-w-0 leading-snug">
+                  <span class="font-bold">${DAY_SHORT[c.day]}:</span>
+                  ${escapeHtml(c.a.title)} &amp; ${escapeHtml(c.b.title)}
+                  <span class="tabular-nums text-red-700">(${fromMin(c.overlapStart)}–${fromMin(c.overlapEnd)}, ${c.overlapMin}p)</span>
+                </div>
+                <button type="button" onclick="openEditItemBySegment('${c.a.sourceType}','${c.a.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-semibold text-[11.5px]">Sửa</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const warnSummaryHtml = bufferWarnings.length > 0 ? `
+        <div class="p-3 rounded-2xl bg-[#FFFBEB] border border-amber-200/90 text-[#B45309] space-y-1">
+          <div class="font-semibold text-[13px]">Chú ý sát giờ (${bufferWarnings.length} chỗ &lt; ${state.bufferSettings.bufferMin} phút nghỉ)</div>
+          <div class="text-[12px] leading-snug">
+            ${bufferWarnings.slice(0, 3).map(w => `${DAY_SHORT[w.day]}: ${escapeHtml(w.a.title)} → ${escapeHtml(w.b.title)} (chỉ cách ${w.gap}p)`).join(' · ')}
+            ${bufferWarnings.length > 3 ? ` và ${bufferWarnings.length - 3} chỗ khác.` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const allDaysHtml = [0, 1, 2, 3, 4, 5, 6].map(d => {
+        const isToday = d === todayIdx;
+        const dSegs = [];
+        for (const ev of state.fixedEvents) {
+          for (const s of expandToWeekSegments(ev.day, toMin(ev.startTime), toMin(ev.endTime), {
+            sourceType: 'fixed', eventType: ev.type, id: ev.id, title: ev.title, note: ev.note || '', raw: ev
+          })) {
+            if (s.day === d) dSegs.push(s);
+          }
+        }
+        for (const sl of approved) {
+          if (sl.day !== d) continue;
+          const g = state.studyGoals.find(x => x.id === sl.goalId);
+          for (const s of expandToWeekSegments(sl.day, toMin(sl.startTime), toMin(sl.endTime), {
+            sourceType: 'study', eventType: 'study', id: sl.id, title: g ? g.title : 'Tự học', note: sl.note || (g ? g.note : ''), raw: sl
+          })) {
+            if (s.day === d) dSegs.push(s);
+          }
+        }
+        dSegs.sort((a, b) => a.startMin - b.startMin);
+
+        const sugCount = suggested.filter(s => s.day === d).length;
+        const dConflictIds = new Set();
+        for (const c of hardConflicts) {
+          if (c.day === d) {
+            dConflictIds.add(c.a.sourceType + c.a.id);
+            dConflictIds.add(c.b.sourceType + c.b.id);
+          }
+        }
+
+        const rowsHtml = dSegs.length > 0 ? dSegs.map(s => {
+          const badge = getItemBadgeStyle(s.eventType);
+          const isConf = dConflictIds.has(s.sourceType + s.id);
+          const timeText = s.isOvernightStart
+            ? `${fromMin(s.startMin)}–${fromMin(s.fullEndMin)} (+1 ngày)`
+            : s.isContinuation
+              ? `00:00–${fromMin(s.endMin)} (từ ca ${DAY_SHORT[s.originDay]})`
+              : `${fromMin(s.startMin)}–${fromMin(s.endMin)}`;
+
+          return `
+            <div
+              onclick="openEditItemBySegment('${s.sourceType}','${s.id}')"
+              class="p-2.5 rounded-xl border cursor-pointer active:scale-[0.99] transition ${isConf ? 'bg-[#FEF2F2] border-red-300' : 'bg-slate-50/70 border-slate-200/60'}"
+            >
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold ${badge.cls}">${badge.label}</span>
+                  ${isConf ? '<span class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-red-100 text-red-700">Trùng</span>' : ''}
+                </div>
+                <span class="text-[12px] font-semibold text-slate-600 tabular-nums">${timeText}</span>
+              </div>
+              <div class="font-semibold text-[14px] text-slate-900">${escapeHtml(s.title)}</div>
+              ${s.note ? `<div class="text-[12px] text-slate-500 mt-0.5 leading-snug">${escapeHtml(s.note)}</div>` : ''}
+            </div>
+          `;
+        }).join('') : `<div class="text-[12.5px] text-slate-400 py-1">Trống lịch</div>`;
+
+        return `
+          <div class="ios-card p-3.5 space-y-2.5 ${isToday ? 'ring-1 ring-[#007AFF]/40' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-[15px] ${isToday ? 'text-[#007AFF]' : 'text-slate-900'}">${DAY_FULL[d]}</span>
+                ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#007AFF] text-[10.5px] font-bold">Hôm nay</span>' : ''}
+                ${sugCount > 0 ? `<button type="button" onclick="switchTab('goals')" class="px-2 py-0.5 rounded-full bg-[#F5F3FF] border border-dashed border-[#8B5CF6] text-[#6D28D9] text-[10.5px] font-semibold">+${sugCount} đề xuất</button>` : ''}
+              </div>
+              <button
+                type="button"
+                onclick="openFixedEventModal(null, ${d})"
+                aria-label="Thêm lịch vào ${DAY_FULL[d]}"
+                class="w-8 h-8 rounded-full bg-slate-100 text-[#007AFF] font-bold text-[18px] flex items-center justify-center active:scale-95 transition"
+              >+</button>
+            </div>
+            <div class="space-y-1.5">${rowsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-2 mb-0">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openFixedEventModal(null, ${selectedDayIdx})" class="tap-target rounded-2xl bg-[#007AFF] text-white font-semibold text-[14.5px] active:scale-[0.98] transition shadow-xs">+ Thêm lịch</button>
+            <button type="button" onclick="openIcsExportModal()" class="tap-target rounded-2xl bg-white border border-slate-200 text-[#007AFF] font-semibold text-[14px] active:scale-[0.98] transition">Xuất Lịch (.ics)</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openScheduleImportModal()" class="tap-target rounded-2xl bg-[#EFF6FF] border border-blue-200/80 text-[#007AFF] font-semibold text-[12.5px] flex items-center justify-center gap-1.5 active:scale-[0.98] transition px-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span class="truncate">Nhập từ ảnh / AI</span>
+            </button>
+            <button type="button" onclick="openWeeklyReminderModal()" class="tap-target rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-800 font-semibold text-[12.5px] flex items-center justify-center gap-1.5 active:scale-[0.98] transition px-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              <span class="truncate">Nhắc gửi lịch (${formatWeeklyDaysShort(normalizeWeeklyCheckin(state.weeklyCheckin).days)})</span>
+            </button>
+          </div>
+        </div>
+        ${renderWeeklyCheckinBanner()}
+        ${conflictSummaryHtml}
+        ${warnSummaryHtml}
+        <div class="space-y-2.5">${allDaysHtml}</div>
+      `;
+    }
+
+    // --- 10. Import Weekly Schedule from Photo / AI Modal ---
+    let schedImportRaw = '';
+    let schedImportPreview = null;
+    let schedImportImages = [];
+    let schedImportLoading = false;
+    const GEMINI_KEY_STORAGE = 'student_time_gemini_key';
+
+    function getGeminiApiKey() {
+      try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; }
+    }
+
+    function setGeminiApiKey(key) {
+      try {
+        const clean = String(key || '').trim();
+        if (clean) localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+        else localStorage.removeItem(GEMINI_KEY_STORAGE);
+      } catch (e) {}
+    }
+
+    function fileToBase64Inline(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          const base64 = res.includes(',') ? res.split(',')[1] : res;
+          resolve({
+            inlineData: {
+              mimeType: file.type || 'image/jpeg',
+              data: base64
+            }
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function readScheduleImagesWithGemini() {
+      if (schedImportImages.length === 0) {
+        showToast('Hãy chọn ít nhất 1 ảnh thời khóa biểu hoặc lịch làm trước');
+        return;
+      }
+      const apiKey = getGeminiApiKey();
+      if (!apiKey) {
+        showToast('Chưa có Gemini API Key — hãy dán mã trong mục Cài đặt (bánh răng) trước');
+        openSettingsModal();
+        return;
+      }
+      if (schedImportLoading) return;
+      schedImportLoading = true;
+      renderScheduleImportModal();
+
+      try {
+        const imageParts = [];
+        for (const item of schedImportImages) {
+          if (item.file) {
+            imageParts.push(await fileToBase64Inline(item.file));
+          }
+        }
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [{ text: getScheduleImportPrompt() }, ...imageParts]
+          }]
+        };
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          const errMsg = result?.error?.message || `Lỗi API (${response.status})`;
+          throw new Error(errMsg);
+        }
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!text.trim()) {
+          throw new Error('AI không trả về nội dung đọc được từ ảnh');
+        }
+        schedImportRaw = text.trim();
+        schedImportLoading = false;
+        parseScheduleImportInput();
+        showToast('Gemini đã đọc xong ảnh! Hãy kiểm tra rồi bấm Thêm vào lịch.');
+      } catch (err) {
+        schedImportLoading = false;
+        renderScheduleImportModal();
+        showToast(`Lỗi đọc ảnh: ${err.message || 'Kiểm tra lại API Key hoặc mạng'}`);
+      }
+    }
+
+    function getScheduleImportPrompt() {
+      return `Hãy đọc tất cả ảnh thời khóa biểu và lịch làm thêm của tôi rồi liệt kê lại toàn bộ các buổi trong tuần.
+Xuất kết quả theo ĐÚNG định dạng mỗi dòng (không thêm giải thích dài):
+- Tên môn hoặc ca làm | Học hoặc Làm | Thứ (T2, T3, T4, T5, T6, T7, hoặc CN) | Giờ bắt đầu-Giờ kết thúc (VD: 07:00-09:30) | Ghi chú ngắn (phòng học, đồ cần mang...)`;
+    }
+
+    function openScheduleImportModal() {
+      renderScheduleImportModal();
+    }
+
+    function handleScheduleImageSelect(evt) {
+      const files = evt.target.files ? Array.from(evt.target.files) : [];
+      if (files.length === 0) return;
+      for (const file of files) {
+        schedImportImages.push({
+          id: uid('img'),
+          url: URL.createObjectURL(file),
+          file
+        });
+      }
+      evt.target.value = '';
+      renderScheduleImportModal();
+      showToast(`Đã thêm ${files.length} ảnh (tổng ${schedImportImages.length} ảnh)`);
+    }
+
+    function removeScheduleImage(imgId) {
+      const idx = schedImportImages.findIndex(item => item.id === imgId);
+      if (idx === -1) return;
+      URL.revokeObjectURL(schedImportImages[idx].url);
+      schedImportImages.splice(idx, 1);
+      renderScheduleImportModal();
+    }
+
+    function clearScheduleImages() {
+      for (const item of schedImportImages) {
+        URL.revokeObjectURL(item.url);
+      }
+      schedImportImages = [];
+      renderScheduleImportModal();
+    }
+
+    function fillScheduleSampleInput() {
+      schedImportRaw = `- Giải tích 1 (IUH) | Học | T2 | 07:00-09:30 | Phòng X12.04\n- Thực hành PLC | Học | T4 | 13:00-15:30 | Phòng H3\n- Ca làm quán cà phê | Làm | T5 | 17:30-21:30 | Check-in trước 10p`;
+      renderScheduleImportModal();
+    }
+
+    function parseDayToken(token) {
+      if (!token) return null;
+      const t = token.toLowerCase().replace(/\s+/g, '');
+      if (t.includes('cn') || t.includes('chủnhật') || t.includes('chunhat') || t === '8') return 6;
+      const m = t.match(/([2-7])/);
+      if (m) return parseInt(m[1], 10) - 2;
+      return null;
+    }
+
+    function parseTimeRangeToken(token) {
+      if (!token) return null;
+      const m = token.trim().match(/(\d{1,2})(?::|h|H)(\d{2})?\s*[-–~to]+\s*(\d{1,2})(?::|h|H)(\d{2})?/);
+      if (!m) return null;
+      const sh = parseInt(m[1], 10);
+      const sm = m[2] ? parseInt(m[2], 10) : 0;
+      const eh = parseInt(m[3], 10);
+      const em = m[4] ? parseInt(m[4], 10) : 0;
+      if (sh > 23 || eh > 23 || sm > 59 || em > 59) return null;
+      const startTime = `${pad2(sh)}:${pad2(sm)}`;
+      const endTime = `${pad2(eh)}:${pad2(em)}`;
+      if (startTime === endTime) return null;
+      return { startTime, endTime };
+    }
+
+    function parseScheduleImportInput() {
+      const raw = (schedImportRaw || '').trim();
+      if (!raw) {
+        showToast('Hãy dán danh sách lịch do AI trả về vào ô trước');
+        return;
+      }
+      const lines = raw.split('\n');
+      const valid = [];
+      const errors = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        const looksLikeData = line.includes('|') || line.includes(';') || /^[-*•\d.]+\s+/.test(line);
+        if (!looksLikeData) continue;
+
+        const cleaned = line.replace(/^[-*•\d.]+\s+/, '');
+        const sep = cleaned.includes('|') ? '|' : cleaned.includes(';') ? ';' : null;
+        if (!sep) {
+          errors.push({ line, reason: 'Thiếu dấu ngăn cách |' });
+          continue;
+        }
+        const parts = cleaned.split(sep).map(p => p.trim());
+        const title = parts[0];
+        const typeRaw = (parts[1] || '').toLowerCase();
+        const type = typeRaw.includes('làm') || typeRaw.includes('lam') || typeRaw.includes('work') || typeRaw.includes('ca') ? 'work' : 'class';
+        const day = parseDayToken(parts[2]);
+        const range = parseTimeRangeToken(parts[3]);
+        const note = parts.slice(4).join(' · ');
+
+        if (!title) {
+          errors.push({ line, reason: 'Thiếu tên môn / ca làm' });
+          continue;
+        }
+        if (day === null) {
+          errors.push({ line, reason: 'Chưa nhận diện được thứ (dùng T2..T7 hoặc CN)' });
+          continue;
+        }
+        if (!range) {
+          errors.push({ line, reason: 'Chưa nhận diện được giờ (dùng HH:mm-HH:mm)' });
+          continue;
+        }
+
+        valid.push({
+          title,
+          type,
+          day,
+          startTime: range.startTime,
+          endTime: range.endTime,
+          note,
+          checked: true
+        });
+      }
+
+      schedImportPreview = { valid, errors };
+      renderScheduleImportModal();
+    }
+
+    function toggleSchedPreviewCheck(idx) {
+      if (schedImportPreview && schedImportPreview.valid[idx]) {
+        schedImportPreview.valid[idx].checked = !schedImportPreview.valid[idx].checked;
+        renderScheduleImportModal();
+      }
+    }
+
+    function confirmImportSchedule() {
+      if (!schedImportPreview) return;
+      const toAdd = schedImportPreview.valid.filter(item => item.checked);
+      if (toAdd.length === 0) {
+        showToast('Chưa chọn buổi nào để thêm');
+        return;
+      }
+      state.usingSampleData = false;
+      for (const item of toAdd) {
+        state.fixedEvents.push({
+          id: uid('ev'),
+          title: item.title.trim(),
+          type: item.type,
+          day: item.day,
+          scheduleScope: 'weekly',
+          startTime: item.startTime,
+          endTime: item.endTime,
+          note: (item.note || '').trim()
+        });
+      }
+      state.weeklyCheckin = normalizeWeeklyCheckin(state.weeklyCheckin);
+      state.weeklyCheckin.lastSubmittedWeekKey = getNextWeekMondayKey();
+      state.weeklyCheckin.snoozedUntilIso = null;
+      saveState();
+      schedImportRaw = '';
+      schedImportPreview = null;
+      closeModal();
+      render();
+      showToast(`Đã thêm ${toAdd.length} buổi & xác nhận đã gửi lịch tuần mới`);
+    }
+
+    function renderScheduleImportModal() {
+      const promptText = getScheduleImportPrompt();
+      const hasApiKey = Boolean(getGeminiApiKey());
+      const previewHtml = schedImportPreview ? `
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          ${schedImportPreview.valid.length > 0 ? `
+            <div class="text-[12.5px] font-bold text-emerald-700">Nhận diện được ${schedImportPreview.valid.length} buổi học/làm:</div>
+            <div class="space-y-1.5">
+              ${schedImportPreview.valid.map((item, idx) => `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-[12.5px] cursor-pointer">
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleSchedPreviewCheck(${idx})" class="w-4 h-4 mt-0.5 accent-[#007AFF]" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-slate-900 truncate">${escapeHtml(item.title)}</span>
+                      <span class="shrink-0 font-semibold text-emerald-800 tabular-nums">${DAY_SHORT[item.day]} ${item.startTime}–${item.endTime}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-0.5 text-[11.5px] text-slate-600">
+                      <span class="px-1.5 py-0.5 rounded bg-white font-semibold ${item.type==='work' ? 'text-[#D97706]' : 'text-[#2563EB]'}">${item.type==='work' ? 'Làm' : 'Học'}</span>
+                      ${item.note ? `<span class="truncate">${escapeHtml(item.note)}</span>` : ''}
+                    </div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+            <button type="button" onclick="confirmImportSchedule()" class="tap-target w-full rounded-xl bg-[#059669] text-white font-semibold text-[14px] active:scale-[0.98] transition">
+              Thêm ${schedImportPreview.valid.filter(x => x.checked).length} buổi vào lịch tuần
+            </button>
+          ` : ''}
+          ${schedImportPreview.errors.length > 0 ? `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[12px] space-y-1">
+              <div class="font-bold">Một số dòng chưa tách được (${schedImportPreview.errors.length}):</div>
+              ${schedImportPreview.errors.map(e => `<div>• <code>${escapeHtml(e.line)}</code> — ${escapeHtml(e.reason)}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[17px] font-bold text-slate-900">Nhập lịch tuần từ ảnh / AI</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[12.5px] font-bold text-slate-800">1. Chọn ảnh thời khóa biểu / lịch làm ${schedImportImages.length > 0 ? `(${schedImportImages.length})` : ''}</div>
+              ${schedImportImages.length > 0 ? `<button type="button" onclick="clearScheduleImages()" class="text-[11.5px] font-semibold text-red-600">Xóa hết</button>` : ''}
+            </div>
+            ${schedImportImages.length > 0 ? `
+              <div class="grid grid-cols-3 gap-2">
+                ${schedImportImages.map(img => `
+                  <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-white aspect-square">
+                    <img src="${img.url}" alt="Ảnh thời khóa biểu" class="w-full h-full object-cover" />
+                    <button type="button" onclick="removeScheduleImage('${img.id}')" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/75 text-white text-[12px] font-bold flex items-center justify-center">×</button>
+                  </div>
+                `).join('')}
+                <label class="rounded-xl border-2 border-dashed border-slate-300 bg-white text-slate-600 text-[12px] font-semibold flex flex-col items-center justify-center gap-0.5 aspect-square cursor-pointer active:scale-[0.98] transition">
+                  <span class="text-[20px] leading-none text-[#007AFF]">+</span>
+                  <span>Thêm ảnh</span>
+                  <input type="file" accept="image/*" multiple onchange="handleScheduleImageSelect(event)" class="hidden" />
+                </label>
+              </div>
+            ` : `
+              <label class="tap-target w-full rounded-xl border-2 border-dashed border-slate-300 bg-white text-slate-600 text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99] transition">
+                <span>Chọn nhiều ảnh / chụp mới</span>
+                <input type="file" accept="image/*" multiple onchange="handleScheduleImageSelect(event)" class="hidden" />
+              </label>
+            `}
+            <p class="text-[11.5px] text-slate-500 leading-snug">
+              Bạn có thể chọn nhiều ảnh (lịch học trường, lịch làm thêm...) rồi bấm <strong>Tự đọc ảnh bằng Gemini AI</strong> ngay bên dưới.
+            </p>
+            <button
+              type="button"
+              onclick="readScheduleImagesWithGemini()"
+              ${schedImportLoading ? 'disabled' : ''}
+              class="tap-target w-full rounded-xl ${hasApiKey ? 'bg-gradient-to-r from-[#007AFF] to-indigo-600' : 'bg-slate-800'} text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-60"
+            >
+              <span>${schedImportLoading ? 'Đang đọc ảnh bằng Gemini AI...' : (hasApiKey ? '✨ Tự đọc ảnh bằng Gemini AI' : '✨ Gắn Gemini API Key để tự đọc ảnh')}</span>
+            </button>
+          </div>
+
+          <details class="rounded-2xl bg-slate-50 border border-slate-200/80 px-3 py-2.5 text-[12px] text-slate-600">
+            <summary class="font-bold text-slate-700 cursor-pointer select-none">Cách dự phòng: Copy câu lệnh gửi AI bên ngoài</summary>
+            <div class="space-y-2 mt-2.5">
+              <button type="button" onclick="copyTextReliable(getScheduleImportPrompt(), 'Đã copy câu lệnh đọc ảnh thời khóa biểu')" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[13px] active:scale-[0.98] transition">
+                Copy câu lệnh đọc ảnh
+              </button>
+              <div class="grid grid-cols-3 gap-2">
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-white border border-slate-200 text-slate-800 text-[12px] font-semibold flex items-center justify-center active:scale-95 transition">ChatGPT ↗</a>
+                <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-white border border-slate-200 text-slate-800 text-[12px] font-semibold flex items-center justify-center active:scale-95 transition">Claude ↗</a>
+                <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-white border border-slate-200 text-slate-800 text-[12px] font-semibold flex items-center justify-center active:scale-95 transition">Gemini ↗</a>
+              </div>
+              <textarea readonly rows="4" class="w-full p-2 rounded-xl bg-white border border-slate-200 font-mono text-[10.5px] text-slate-700 outline-none resize-none">${escapeHtml(promptText)}</textarea>
+            </div>
+          </details>
+
+          <div class="space-y-2 pt-1 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-bold text-slate-800">3. Dán kết quả AI trả về</span>
+              <button type="button" onclick="fillScheduleSampleInput()" class="text-[12px] font-semibold text-[#007AFF]">Dán mẫu thử</button>
+            </div>
+            <textarea
+              rows="3"
+              oninput="schedImportRaw = this.value"
+              placeholder="- Tên môn/ca làm | Học/Làm | T2..CN | 07:00-09:30 | Ghi chú"
+              class="w-full p-2.5 rounded-xl bg-slate-100 text-[12.5px] outline-none focus:ring-2 focus:ring-[#007AFF] resize-none"
+            >${escapeHtml(schedImportRaw)}</textarea>
+            <button type="button" onclick="parseScheduleImportInput()" class="tap-target w-full rounded-xl bg-slate-900 text-white font-semibold text-[13.5px] active:scale-[0.98] transition">
+              Phân tích &amp; xem trước
+            </button>
+            ${previewHtml}
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // TAB 3: MỤC TIÊU & AI BRIDGE (T4 + T5)
+    // =========================================================================
+    function buildAiPrompt() {
+      const freeByDay = computeFreeWindows(state.fixedEvents, getApprovedSlots(), state.bufferSettings);
+      let totalFreeMin = 0;
+      const lines = [0, 1, 2, 3, 4, 5, 6].map(d => {
+        const usable = freeByDay[d].filter(w => w.endMin - w.startMin >= 30);
+        usable.forEach(w => { totalFreeMin += (w.endMin - w.startMin); });
+        if (usable.length === 0) return `- ${DAY_SHORT[d]}: Kín lịch`;
+        return `- ${DAY_SHORT[d]}: ${usable.map(w => `${fromMin(w.startMin)}–${fromMin(w.endMin)}`).join(', ')}`;
+      }).join('\n');
+
+      const topicLine = aiTopicHint.trim()
+        ? `\nChủ đề tôi muốn bàn: ${aiTopicHint.trim()}`
+        : '';
+
+      const prompt = `Tôi là sinh viên đại học, muốn tự lập kế hoạch mục tiêu học tập cá nhân trong tuần.${topicLine}
+
+Khung giờ trống thực tế trong tuần của tôi (đã trừ giờ ngủ ${state.bufferSettings.sleepStart}–${state.bufferSettings.sleepEnd}, lịch học/ca làm và ${state.bufferSettings.bufferMin} phút nghỉ/di chuyển):
+${lines}
+
+Hãy hỏi tôi vài câu ngắn để làm rõ mục tiêu, sau đó xuất kết quả cuối cùng theo ĐÚNG định dạng mỗi dòng:
+- Tên mục tiêu | số phút/buổi | số buổi/tuần | Ghi chú`;
+
+      return { prompt, totalFreeHours: (totalFreeMin / 60).toFixed(1) };
+    }
+
+    function renderGoalsTab() {
+      const { prompt, totalFreeHours } = buildAiPrompt();
+      const approved = getApprovedSlots();
+      const suggested = getSuggestedSlots();
+
+      const previewHtml = aiParsedPreview ? `
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          ${aiParsedPreview.valid.length > 0 ? `
+            <div class="text-[12.5px] font-bold text-emerald-700">Tìm thấy ${aiParsedPreview.valid.length} mục tiêu hợp lệ:</div>
+            <div class="space-y-2">
+              ${aiParsedPreview.valid.map((g, idx) => `
+                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" ${g.checked ? 'checked' : ''} onchange="toggleAiPreviewCheck(${idx})" class="w-4 h-4 accent-[#007AFF]" />
+                    <input type="text" value="${escapeHtml(g.title)}" oninput="updateAiPreviewField(${idx}, 'title', this.value)" class="flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1 text-[13.5px] font-semibold" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pl-6">
+                    <label class="text-[11px] text-slate-600 flex items-center gap-1">
+                      Phút/buổi:
+                      <input type="number" inputmode="numeric" value="${g.durationMin}" oninput="updateAiPreviewField(${idx}, 'durationMin', this.value)" class="w-16 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[12.5px] tabular-nums" />
+                    </label>
+                    <label class="text-[11px] text-slate-600 flex items-center gap-1">
+                      Buổi/tuần:
+                      <input type="number" inputmode="numeric" value="${g.sessionsPerWeek}" oninput="updateAiPreviewField(${idx}, 'sessionsPerWeek', this.value)" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[12.5px] tabular-nums" />
+                    </label>
+                  </div>
+                  <div class="pl-6">
+                    <input type="text" placeholder="Ghi chú ngắn" value="${escapeHtml(g.note)}" oninput="updateAiPreviewField(${idx}, 'note', this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-[12px]" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" onclick="confirmImportAiGoals()" class="tap-target w-full rounded-xl bg-[#059669] text-white font-semibold text-[14px] active:scale-[0.98] transition">
+              Thêm ${aiParsedPreview.valid.filter(x => x.checked).length} mục tiêu
+            </button>
+          ` : ''}
+
+          ${aiParsedPreview.errors.length > 0 ? `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[12px] space-y-1">
+              <div class="font-bold">Một số dòng chưa tách được (${aiParsedPreview.errors.length}):</div>
+              ${aiParsedPreview.errors.map(e => `<div>• <code>${escapeHtml(e.line)}</code> — ${escapeHtml(e.reason)}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      const goalsHtml = state.studyGoals.length > 0 ? state.studyGoals.map(g => {
+        const appCount = approved.filter(s => s.goalId === g.id).length;
+        const sugCount = suggested.filter(s => s.goalId === g.id).length;
+        const lack = g.sessionsPerWeek - (appCount + sugCount);
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-[15px] text-slate-900">${escapeHtml(g.title)}</div>
+                <div class="text-[12.5px] text-slate-600 tabular-nums mt-0.5">${g.durationMin} phút/buổi · ${g.sessionsPerWeek} buổi/tuần</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openGoalModal('${g.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#007AFF] text-[12px] font-semibold">Sửa</button>
+                <button type="button" onclick="confirmDeleteGoal('${g.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] text-[12px] font-semibold">Xóa</button>
+              </div>
+            </div>
+            ${g.note ? `<div class="text-[12px] text-slate-500">${escapeHtml(g.note)}</div>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#059669] text-[11px] font-semibold tabular-nums">Đã duyệt ${appCount}/${g.sessionsPerWeek}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-semibold tabular-nums">Đề xuất ${sugCount}/${g.sessionsPerWeek}</span>
+              ${lack > 0 ? `<span class="px-2 py-0.5 rounded-md bg-[#FFFBEB] text-[#B45309] text-[11px] font-semibold">Không đủ giờ trống: chỉ xếp được ${appCount + sugCount}/${g.sessionsPerWeek} buổi</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="text-[13px] text-slate-500 text-center py-3">Chưa có mục tiêu nào. Hãy bàn với AI ở trên hoặc tự thêm mục tiêu.</div>`;
+
+      const suggestedHtml = suggested.length > 0 ? suggested.map(sl => {
+        const goal = state.studyGoals.find(g => g.id === sl.goalId);
+        const dur = Math.max(0, toMin(sl.endTime) - toMin(sl.startTime));
+        return `
+          <div class="suggested-card p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-md bg-white/80 text-[#6D28D9] text-[11px] font-bold">Đề xuất · ${DAY_SHORT[sl.day]}</span>
+                  <span class="text-[11px] text-violet-700 font-medium">${escapeHtml(sl.reason || `Đã chừa ${state.bufferSettings.bufferMin}p nghỉ`)}</span>
+                </div>
+                <div class="font-semibold text-[15px] text-slate-900">${escapeHtml(goal ? goal.title : 'Tự học')}</div>
+                <div class="text-[12.5px] font-semibold text-[#6D28D9] tabular-nums mt-0.5">${sl.startTime}–${sl.endTime} (${dur} phút)</div>
+              </div>
+            </div>
+            ${sl.note ? `<div class="text-[12.5px] text-slate-600 bg-white/75 rounded-xl px-2.5 py-1.5">${escapeHtml(sl.note)}</div>` : ''}
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="approveSuggestedSlot('${sl.id}')" class="tap-target rounded-xl bg-[#059669] text-white font-semibold text-[13px] active:scale-95 transition">Đồng ý</button>
+              <button type="button" onclick="openSlotEditorModal('${sl.id}')" class="tap-target rounded-xl bg-white border border-violet-200 text-[#6D28D9] font-semibold text-[13px] active:scale-95 transition">Tự chỉnh</button>
+              <button type="button" onclick="dismissSuggestedSlot('${sl.id}')" class="tap-target rounded-xl bg-white border border-slate-200 text-slate-600 font-semibold text-[13px] active:scale-95 transition">Bỏ qua</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="ios-card p-4 text-center text-[13px] text-slate-500">Không còn đề xuất chờ duyệt.</div>`;
+
+      const approvedHtml = approved.length > 0 ? approved.map(sl => {
+        const goal = state.studyGoals.find(g => g.id === sl.goalId);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#ECFDF5] border border-emerald-200/70">
+            <div class="min-w-0">
+              <div class="font-semibold text-[13.5px] text-slate-900 truncate">${escapeHtml(goal ? goal.title : 'Tự học')}</div>
+              <div class="text-[12px] text-[#059669] font-semibold tabular-nums">${DAY_SHORT[sl.day]} · ${sl.startTime}–${sl.endTime}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openSlotEditorModal('${sl.id}')" class="px-2 py-1 rounded-lg bg-white text-[#007AFF] text-[12px] font-semibold">Sửa</button>
+              <button type="button" onclick="deleteStudySlot('${sl.id}')" class="px-2 py-1 rounded-lg bg-white text-[#DC2626] text-[12px] font-semibold">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="text-[12.5px] text-slate-400">Chưa có buổi tự học nào được duyệt.</div>`;
+
+      return `
+        <section class="ios-card p-4 space-y-3">
+          <div>
+            <h2 class="text-[16px] font-bold text-slate-900">Cầu nối AI (miễn phí)</h2>
+            <p class="text-[12px] text-slate-500 tabular-nums mt-0.5">~${totalFreeHours} giờ trống/tuần (đã trừ ngủ ${state.bufferSettings.sleepStart}–${state.bufferSettings.sleepEnd} &amp; ${state.bufferSettings.bufferMin}p nghỉ)</p>
+          </div>
+
+          <input
+            type="text"
+            value="${escapeHtml(aiTopicHint)}"
+            oninput="updateAiTopicHint(this.value)"
+            placeholder="Gợi ý chủ đề muốn bàn với AI (không bắt buộc)"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[13.5px] outline-none focus:ring-2 focus:ring-[#007AFF]"
+          />
+
+          <textarea id="ai-prompt-textarea" readonly rows="5" class="w-full p-2.5 rounded-xl bg-slate-100 text-[11.5px] font-mono text-slate-700 outline-none resize-none leading-relaxed">${escapeHtml(prompt)}</textarea>
+
+          <button type="button" onclick="copyAiPrompt()" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[14px] active:scale-[0.98] transition">Copy câu lệnh mẫu</button>
+
+          <div class="grid grid-cols-3 gap-2">
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-slate-100 text-slate-800 text-[13px] font-semibold flex items-center justify-center active:scale-95 transition">ChatGPT ↗</a>
+            <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-slate-100 text-slate-800 text-[13px] font-semibold flex items-center justify-center active:scale-95 transition">Claude ↗</a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="tap-target rounded-xl bg-slate-100 text-slate-800 text-[13px] font-semibold flex items-center justify-center active:scale-95 transition">Gemini ↗</a>
+          </div>
+        </section>
+
+        <section class="ios-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[15px] font-bold text-slate-900">Nhập từ AI</h3>
+            <button type="button" onclick="fillAiSampleInput()" class="text-[12px] font-semibold text-[#007AFF]">Dán mẫu thử</button>
+          </div>
+          <textarea
+            id="ai-import-textarea"
+            rows="3"
+            oninput="aiRawInput = this.value"
+            placeholder="- Tên mục tiêu | 45 phút | 3 buổi/tuần | Ghi chú"
+            class="w-full p-3 rounded-xl bg-slate-100 text-[13px] outline-none focus:ring-2 focus:ring-[#007AFF] resize-none"
+          >${escapeHtml(aiRawInput)}</textarea>
+          <button type="button" onclick="parseAiInput()" class="tap-target w-full rounded-xl bg-slate-900 text-white font-semibold text-[14px] active:scale-[0.98] transition">Phân tích &amp; xem trước</button>
+          ${previewHtml}
+        </section>
+
+        <section class="ios-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[15.5px] font-bold text-slate-900">Danh sách mục tiêu (${state.studyGoals.length})</h3>
+            <button type="button" onclick="openGoalModal(null)" class="text-[12.5px] font-semibold text-[#007AFF]">+ Tự thêm mục tiêu</button>
+          </div>
+          <div class="space-y-2">${goalsHtml}</div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <h3 class="text-[15.5px] font-bold text-slate-900">Đề xuất khung giờ trống</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openReshuffleModal()" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[#007AFF] text-[12px] font-semibold active:scale-95 transition">Sắp xếp lại</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[13px] font-bold text-[#6D28D9]">Đề xuất chờ duyệt (${suggested.length})</span>
+              ${suggested.length > 0 ? `<button type="button" onclick="approveAllSuggested()" class="text-[12px] font-semibold text-[#059669]">Đồng ý tất cả</button>` : ''}
+            </div>
+            <div class="space-y-2">${suggestedHtml}</div>
+          </div>
+
+          <div class="ios-card p-3.5 space-y-2">
+            <div class="text-[13.5px] font-bold text-slate-800">Các buổi tự học đã duyệt (${approved.length})</div>
+            <div class="space-y-1.5">${approvedHtml}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateAiTopicHint(val) {
+      aiTopicHint = val;
+      const box = document.getElementById('ai-prompt-textarea');
+      if (box) box.value = buildAiPrompt().prompt;
+    }
+
+    function copyTextReliable(text, successMsg = 'Đã copy vào bộ nhớ tạm') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Không copy tự động được — hãy chọn và copy thủ công');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyAiPrompt() {
+      copyTextReliable(buildAiPrompt().prompt, 'Đã copy câu lệnh mẫu cho AI');
+    }
+
+    function fillAiSampleInput() {
+      aiRawInput = `- Luyện nghe Tiếng Đức A1 | 45 phút | 2 buổi/tuần | Nghe podcast ngắn\n- Giải bài tập Giải tích | 1h | 2 buổi/tuần | Làm cuối chương 2`;
+      render();
+    }
+
+    function parseDurationToken(token) {
+      if (!token) return null;
+      const t = token.toLowerCase().trim();
+      const hourMatch = t.match(/(\d+(?:[.,]\d+)?)\s*(?:h|giờ|gio|tiếng|tieng)/);
+      if (hourMatch) {
+        const val = parseFloat(hourMatch[1].replace(',', '.'));
+        return isNaN(val) ? null : Math.round(val * 60);
+      }
+      const minMatch = t.match(/(\d+)\s*(?:p|ph|phút|phut|m|min)?/);
+      if (minMatch) return parseInt(minMatch[1], 10);
+      return null;
+    }
+
+    function parseSessionsToken(token) {
+      if (!token) return null;
+      const m = token.toLowerCase().match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function parseAiInput() {
+      const raw = (aiRawInput || '').trim();
+      if (!raw) {
+        showToast('Hãy dán nội dung từ AI vào ô trước');
+        return;
+      }
+      const lines = raw.split('\n');
+      const valid = [];
+      const errors = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        const looksLikeData = line.includes('|') || line.includes(';') || /^[-*•\d.]+\s+/.test(line);
+        if (!looksLikeData) continue;
+
+        const cleaned = line.replace(/^[-*•\d.]+\s+/, '');
+        const sep = cleaned.includes('|') ? '|' : cleaned.includes(';') ? ';' : null;
+        if (!sep) {
+          errors.push({ line, reason: 'Thiếu dấu ngăn cách | hoặc ;' });
+          continue;
+        }
+        const parts = cleaned.split(sep).map(p => p.trim());
+        const title = parts[0];
+        const durationMin = parseDurationToken(parts[1]);
+        const sessionsPerWeek = parseSessionsToken(parts[2]);
+        const note = parts.slice(3).join(' · ');
+
+        if (!title) {
+          errors.push({ line, reason: 'Thiếu tên mục tiêu' });
+          continue;
+        }
+        if (!durationMin || durationMin < 15 || durationMin > 300) {
+          errors.push({ line, reason: 'Thời lượng chưa hợp lệ (15–300 phút)' });
+          continue;
+        }
+        if (!sessionsPerWeek || sessionsPerWeek < 1 || sessionsPerWeek > 14) {
+          errors.push({ line, reason: 'Số buổi/tuần chưa hợp lệ (1–14)' });
+          continue;
+        }
+
+        valid.push({ title, durationMin, sessionsPerWeek, note, checked: true });
+      }
+
+      aiParsedPreview = { valid, errors };
+      render();
+    }
+
+    function toggleAiPreviewCheck(idx) {
+      if (aiParsedPreview && aiParsedPreview.valid[idx]) {
+        aiParsedPreview.valid[idx].checked = !aiParsedPreview.valid[idx].checked;
+        render();
+      }
+    }
+
+    function updateAiPreviewField(idx, field, val) {
+      if (!aiParsedPreview || !aiParsedPreview.valid[idx]) return;
+      if (field === 'durationMin' || field === 'sessionsPerWeek') {
+        aiParsedPreview.valid[idx][field] = parseInt(val, 10) || 1;
+      } else {
+        aiParsedPreview.valid[idx][field] = val;
+      }
+    }
+
+    function confirmImportAiGoals() {
+      if (!aiParsedPreview) return;
+      const toAdd = aiParsedPreview.valid.filter(g => g.checked && g.title.trim());
+      if (toAdd.length === 0) {
+        showToast('Chưa chọn mục tiêu nào để thêm');
+        return;
+      }
+      const newGoals = toAdd.map(g => ({
+        id: uid('goal'),
+        title: g.title.trim(),
+        durationMin: Math.max(15, Math.min(300, Number(g.durationMin) || 45)),
+        sessionsPerWeek: Math.max(1, Math.min(14, Number(g.sessionsPerWeek) || 1)),
+        note: (g.note || '').trim(),
+        source: 'ai'
+      }));
+      state.studyGoals.push(...newGoals);
+      state.usingSampleData = false;
+
+      const existingApproved = getApprovedSlots();
+      const suggested = suggestSlots(newGoals, state.fixedEvents, [...existingApproved, ...getSuggestedSlots()], state.bufferSettings);
+      state.studySlots.push(...suggested);
+
+      aiParsedPreview = null;
+      aiRawInput = '';
+      saveState();
+      render();
+      showToast(`Đã thêm ${newGoals.length} mục tiêu và tạo ${suggested.length} đề xuất khung giờ`);
+    }
+
+    function approveSuggestedSlot(slotId) {
+      const sl = state.studySlots.find(s => s.id === slotId);
+      if (!sl) return;
+      sl.status = 'approved';
+      saveState();
+      render();
+      showToast(`Đã chốt buổi tự học ${DAY_SHORT[sl.day]} (${sl.startTime}–${sl.endTime})`);
+    }
+
+    function approveAllSuggested() {
+      let count = 0;
+      for (const sl of state.studySlots) {
+        if (sl.status === 'suggested') {
+          sl.status = 'approved';
+          count++;
+        }
+      }
+      saveState();
+      render();
+      showToast(`Đã đồng ý tất cả ${count} buổi đề xuất`);
+    }
+
+    function dismissSuggestedSlot(slotId) {
+      state.studySlots = state.studySlots.filter(s => s.id !== slotId);
+      saveState();
+      render();
+      showToast('Đã bỏ qua đề xuất');
+    }
+
+    function deleteStudySlot(slotId) {
+      state.studySlots = state.studySlots.filter(s => s.id !== slotId);
+      saveState();
+      render();
+      showToast('Đã xóa buổi tự học');
+    }
+
+    // =========================================================================
+    // MODALS SYSTEM
+    // =========================================================================
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openSheet(innerHtml, maxWidthClass = 'max-w-[430px]') {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop absolute inset-0 z-40 bg-black/40 backdrop-blur-[2px] flex items-end justify-center" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet bg-white w-full ${maxWidthClass} rounded-t-[26px] max-h-[90%] overflow-y-auto subtle-scroll p-4 shadow-2xl">
+            <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-3"></div>
+            ${innerHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 1. Snooze Bottom Sheet (T6) ---
+    function openSnoozeSheet(rKey, title, itemStartMin, isTomorrow) {
+      const now = new Date();
+      const base = new Date(now);
+      if (isTomorrow) base.setDate(base.getDate() + 1);
+      const itemStartDate = new Date(base.getFullYear(), base.getMonth(), base.getDate(), Math.floor(itemStartMin / 60), itemStartMin % 60);
+      const anchor = (!isTomorrow && now.getTime() > itemStartDate.getTime()) ? now : itemStartDate;
+
+      const t15 = new Date(anchor.getTime() + 15 * 60000);
+      const t30 = new Date(anchor.getTime() + 30 * 60000);
+      const t60 = new Date(anchor.getTime() + 60 * 60000);
+
+      const [tnH, tnM] = state.bufferSettings.tonightTime.split(':').map(Number);
+      let tTonight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), tnH, tnM);
+      let tonightLabel = 'Tối nay';
+      if (now.getTime() >= tTonight.getTime()) {
+        const safeLate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21, 30);
+        if (now.getTime() < safeLate.getTime() && !isMinuteInSleep(21 * 60 + 30, state.bufferSettings)) {
+          tTonight = safeLate;
+          tonightLabel = 'Tối nay (21:30)';
+        } else {
+          tTonight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 7, 0);
+          tonightLabel = 'Sáng mai (07:00)';
+        }
+      }
+
+      const presets = [
+        { key: '15m', label: '+15 phút', target: t15 },
+        { key: '30m', label: '+30 phút', target: t30 },
+        { key: '60m', label: '+1 tiếng', target: t60 },
+        { key: 'tonight', label: tonightLabel, target: tTonight }
+      ];
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-[17px] font-bold text-slate-900">Bỏ qua / Dời giờ</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <p class="text-[13px] text-slate-600 mb-3.5">${escapeHtml(title)}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${presets.map(p => {
+            const hhmm = `${pad2(p.target.getHours())}:${pad2(p.target.getMinutes())}`;
+            const inSleep = isMinuteInSleep(p.target.getHours() * 60 + p.target.getMinutes(), state.bufferSettings);
+            return `
+              <button
+                type="button"
+                onclick="applySnooze('${escapeHtml(rKey)}', '${p.target.toISOString()}', '${escapeHtml(p.label)}')"
+                class="p-3 rounded-2xl border text-left active:scale-95 transition ${inSleep ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200'}"
+              >
+                <div class="font-bold text-[14.5px] text-slate-900">${escapeHtml(p.label)}</div>
+                <div class="text-[12.5px] font-semibold text-[#007AFF] tabular-nums mt-0.5">→ ${hhmm}</div>
+                ${inSleep ? '<div class="text-[11px] font-semibold text-amber-700 mt-1">Rơi vào giờ ngủ</div>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `);
+    }
+
+    function applySnooze(rKey, iso, label) {
+      const d = new Date(iso);
+      state.reminderStates[rKey] = {
+        status: 'snoozed',
+        snoozedUntilIso: iso,
+        snoozedLabel: label
+      };
+      saveState();
+      closeModal();
+      render();
+      showToast(`Đã dời nhắc nhở → ${pad2(d.getHours())}:${pad2(d.getMinutes())}`);
+    }
+
+    // --- 2. FixedEvent Add/Edit Modal (T3) ---
+    let feDraft = null;
+    function openFixedEventModal(eventId, defaultDay = selectedDayIdx) {
+      const existing = eventId ? state.fixedEvents.find(e => e.id === eventId) : null;
+      feDraft = existing ? {
+        isEdit: true,
+        id: existing.id,
+        title: existing.title,
+        type: existing.type,
+        scheduleScope: existing.scheduleScope || 'weekly',
+        days: [existing.day],
+        dateStr: existing.dateStr || toDateKey(new Date()),
+        startTime: existing.startTime,
+        endTime: existing.endTime,
+        note: existing.note || '',
+        confirmDelete: false
+      } : {
+        isEdit: false,
+        id: null,
+        title: '',
+        type: 'class',
+        scheduleScope: 'weekly',
+        days: [defaultDay],
+        dateStr: toDateKey(new Date()),
+        startTime: '08:00',
+        endTime: '10:00',
+        note: '',
+        confirmDelete: false
+      };
+      renderFixedEventModalContent();
+    }
+
+    function openEditItemBySegment(sourceType, id) {
+      if (sourceType === 'fixed') openFixedEventModal(id);
+      else openSlotEditorModal(id);
+    }
+
+    function renderFixedEventModalContent() {
+      const d = feDraft;
+      const isOvernight = toMin(d.endTime) < toMin(d.startTime);
+
+      const tempOthersFixed = state.fixedEvents.filter(e => e.id !== d.id);
+      const previewCandidates = d.scheduleScope === 'weekly'
+        ? d.days.map(day => ({ id: '__preview__', title: d.title || 'Lịch đang nhập', type: d.type, day, startTime: d.startTime, endTime: d.endTime, note: d.note }))
+        : [{ id: '__preview__', title: d.title || 'Lịch đang nhập', type: d.type, day: getTodayDayIdx(new Date(d.dateStr + 'T00:00:00')), startTime: d.startTime, endTime: d.endTime, note: d.note }];
+
+      const { hardConflicts, bufferWarnings } = detectConflicts([...tempOthersFixed, ...previewCandidates], getApprovedSlots(), state.bufferSettings.bufferMin);
+      const liveHard = hardConflicts.filter(c => c.a.id === '__preview__' || c.b.id === '__preview__');
+      const liveWarn = bufferWarnings.filter(w => w.a.id === '__preview__' || w.b.id === '__preview__');
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[18px] font-bold text-slate-900">${d.isEdit ? 'Sửa lịch cố định' : 'Thêm lịch cố định'}</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Tên công việc / môn học</label>
+            <input type="text" value="${escapeHtml(d.title)}" oninput="feDraft.title = this.value" placeholder="VD: Toán cao cấp, Ca làm quán cà phê" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-[15px] outline-none focus:ring-2 focus:ring-[#007AFF]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Loại lịch</label>
+              <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button type="button" onclick="feDraft.type='class'; renderFixedEventModalContent()" class="py-1.5 rounded-lg text-[13px] font-semibold transition ${d.type==='class' ? 'bg-white text-[#2563EB] shadow-xs' : 'text-slate-600'}">Học</button>
+                <button type="button" onclick="feDraft.type='work'; renderFixedEventModalContent()" class="py-1.5 rounded-lg text-[13px] font-semibold transition ${d.type==='work' ? 'bg-white text-[#D97706] shadow-xs' : 'text-slate-600'}">Làm</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Phạm vi</label>
+              <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button type="button" onclick="feDraft.scheduleScope='weekly'; renderFixedEventModalContent()" class="py-1.5 rounded-lg text-[12px] font-semibold transition ${d.scheduleScope==='weekly' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}">Hàng tuần</button>
+                <button type="button" onclick="feDraft.scheduleScope='date'; renderFixedEventModalContent()" class="py-1.5 rounded-lg text-[12px] font-semibold transition ${d.scheduleScope==='date' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}">Ngày cụ thể</button>
+              </div>
+            </div>
+          </div>
+
+          ${d.scheduleScope === 'weekly' ? `
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">${d.isEdit ? 'Thứ trong tuần' : 'Chọn thứ (có thể chọn nhiều ngày)'}</label>
+              <div class="grid grid-cols-7 gap-1">
+                ${[0,1,2,3,4,5,6].map(idx => {
+                  const sel = d.days.includes(idx);
+                  return `<button type="button" onclick="toggleFeDay(${idx})" class="h-10 rounded-xl text-[12.5px] font-semibold transition ${sel ? 'bg-[#007AFF] text-white' : 'bg-slate-100 text-slate-700'}">${DAY_SHORT[idx]}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : `
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Chọn ngày cụ thể</label>
+              <input type="date" value="${d.dateStr}" onchange="feDraft.dateStr=this.value; renderFixedEventModalContent()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-[15px] outline-none" />
+            </div>
+          `}
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Giờ bắt đầu</label>
+              <input type="time" value="${d.startTime}" onchange="feDraft.startTime=this.value; renderFixedEventModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Giờ kết thúc</label>
+              <input type="time" value="${d.endTime}" onchange="feDraft.endTime=this.value; renderFixedEventModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+          </div>
+
+          ${isOvernight ? `<div class="text-[12px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">🌙 Vắt qua nửa đêm sang ngày hôm sau.</div>` : ''}
+
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Ghi chú gắn thẳng</label>
+            <textarea rows="2" oninput="feDraft.note = this.value" placeholder="VD: Phòng học, đồ cần mang, việc cần nộp..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-[14px] outline-none resize-none">${escapeHtml(d.note)}</textarea>
+          </div>
+
+          ${liveHard.length > 0 ? `
+            <div class="p-3 rounded-xl bg-[#FEF2F2] border border-red-200 text-[#DC2626] text-[12.5px] space-y-1">
+              <div class="font-bold">⚠️ Cảnh báo trùng lịch (${liveHard.length})</div>
+              ${liveHard.map(c => {
+                const other = c.a.id === '__preview__' ? c.b : c.a;
+                return `<div>• Trùng <strong>${escapeHtml(other.title)}</strong> (${DAY_SHORT[c.day]} ${fromMin(c.overlapStart)}–${fromMin(c.overlapEnd)}, ${c.overlapMin}p)</div>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${liveHard.length === 0 && liveWarn.length > 0 ? `
+            <div class="p-2.5 rounded-xl bg-[#FFFBEB] border border-amber-200 text-[#B45309] text-[12px]">
+              Sát giờ (&lt; ${state.bufferSettings.bufferMin} phút nghỉ) với ${liveWarn.map(w => escapeHtml((w.a.id==='__preview__'?w.b:w.a).title)).join(', ')}.
+            </div>
+          ` : ''}
+
+          <div class="flex items-center gap-2 pt-1">
+            ${d.isEdit ? (
+              d.confirmDelete
+                ? `<button type="button" onclick="deleteFixedEvent('${d.id}')" class="tap-target px-4 rounded-xl bg-[#DC2626] text-white font-semibold text-[13.5px]">Chắc chắn xóa</button>`
+                : `<button type="button" onclick="feDraft.confirmDelete=true; renderFixedEventModalContent()" class="tap-target px-4 rounded-xl bg-red-50 text-[#DC2626] font-semibold text-[14px]">Xóa</button>`
+            ) : ''}
+            <button type="button" onclick="saveFixedEvent()" class="tap-target flex-1 rounded-xl ${liveHard.length > 0 ? 'bg-[#DC2626]' : 'bg-[#007AFF]'} text-white font-semibold text-[15px] active:scale-[0.98] transition">
+              ${liveHard.length > 0 ? 'Vẫn lưu (giữ cả hai)' : 'Lưu lịch'}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function toggleFeDay(idx) {
+      if (feDraft.isEdit) {
+        feDraft.days = [idx];
+      } else {
+        if (feDraft.days.includes(idx)) {
+          if (feDraft.days.length > 1) feDraft.days = feDraft.days.filter(x => x !== idx);
+        } else {
+          feDraft.days.push(idx);
+        }
+      }
+      renderFixedEventModalContent();
+    }
+
+    function saveFixedEvent() {
+      const d = feDraft;
+      if (!d.title.trim()) {
+        showToast('Hãy nhập tên công việc hoặc môn học');
+        return;
+      }
+      if (d.startTime === d.endTime) {
+        showToast('Giờ kết thúc phải khác giờ bắt đầu');
+        return;
+      }
+      state.usingSampleData = false;
+      if (d.isEdit) {
+        const idx = state.fixedEvents.findIndex(e => e.id === d.id);
+        if (idx !== -1) {
+          state.fixedEvents[idx] = {
+            id: d.id,
+            title: d.title.trim(),
+            type: d.type,
+            day: d.scheduleScope === 'weekly' ? d.days[0] : getTodayDayIdx(new Date(d.dateStr + 'T00:00:00')),
+            scheduleScope: d.scheduleScope,
+            dateStr: d.scheduleScope === 'date' ? d.dateStr : undefined,
+            startTime: d.startTime,
+            endTime: d.endTime,
+            note: d.note.trim()
+          };
+        }
+        showToast('Đã cập nhật lịch cố định');
+      } else {
+        if (d.scheduleScope === 'weekly') {
+          for (const day of d.days) {
+            state.fixedEvents.push({
+              id: uid('ev'),
+              title: d.title.trim(),
+              type: d.type,
+              day,
+              scheduleScope: 'weekly',
+              startTime: d.startTime,
+              endTime: d.endTime,
+              note: d.note.trim()
+            });
+          }
+          showToast(`Đã thêm ${d.days.length} lịch cố định`);
+        } else {
+          state.fixedEvents.push({
+            id: uid('ev'),
+            title: d.title.trim(),
+            type: d.type,
+            day: getTodayDayIdx(new Date(d.dateStr + 'T00:00:00')),
+            scheduleScope: 'date',
+            dateStr: d.dateStr,
+            startTime: d.startTime,
+            endTime: d.endTime,
+            note: d.note.trim()
+          });
+          showToast('Đã thêm lịch ngày cụ thể');
+        }
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteFixedEvent(id) {
+      state.fixedEvents = state.fixedEvents.filter(e => e.id !== id);
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã xóa lịch cố định');
+    }
+
+    // --- 3. Goal Add/Edit Modal ---
+    let goalDraft = null;
+    function openGoalModal(goalId) {
+      const g = goalId ? state.studyGoals.find(x => x.id === goalId) : null;
+      goalDraft = g ? { ...g, isEdit: true } : { id: null, title: '', durationMin: 45, sessionsPerWeek: 2, note: '', source: 'manual', isEdit: false };
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[18px] font-bold text-slate-900">${goalDraft.isEdit ? 'Sửa mục tiêu' : 'Tự thêm mục tiêu'}</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Tên mục tiêu</label>
+            <input type="text" value="${escapeHtml(goalDraft.title)}" oninput="goalDraft.title = this.value" placeholder="VD: Học tiếng Đức A1, Ôn PLC" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-[15px] outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Số phút / buổi</label>
+              <input type="number" inputmode="numeric" min="15" max="240" value="${goalDraft.durationMin}" oninput="goalDraft.durationMin = parseInt(this.value,10)||45" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Số buổi / tuần</label>
+              <input type="number" inputmode="numeric" min="1" max="14" value="${goalDraft.sessionsPerWeek}" oninput="goalDraft.sessionsPerWeek = parseInt(this.value,10)||1" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Ghi chú gắn thẳng</label>
+            <textarea rows="2" oninput="goalDraft.note = this.value" placeholder="Ghi chú cách học, tài liệu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-[14px] outline-none resize-none">${escapeHtml(goalDraft.note)}</textarea>
+          </div>
+          <button type="button" onclick="saveGoalDraft()" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[15px]">Lưu mục tiêu</button>
+        </div>
+      `);
+    }
+
+    function saveGoalDraft() {
+      if (!goalDraft.title.trim()) {
+        showToast('Hãy nhập tên mục tiêu');
+        return;
+      }
+      state.usingSampleData = false;
+      if (goalDraft.isEdit) {
+        const idx = state.studyGoals.findIndex(x => x.id === goalDraft.id);
+        if (idx !== -1) {
+          state.studyGoals[idx] = {
+            id: goalDraft.id,
+            title: goalDraft.title.trim(),
+            durationMin: Math.max(15, Math.min(240, Number(goalDraft.durationMin) || 45)),
+            sessionsPerWeek: Math.max(1, Math.min(14, Number(goalDraft.sessionsPerWeek) || 1)),
+            note: (goalDraft.note || '').trim(),
+            source: goalDraft.source
+          };
+        }
+        showToast('Đã cập nhật mục tiêu');
+      } else {
+        const newG = {
+          id: uid('goal'),
+          title: goalDraft.title.trim(),
+          durationMin: Math.max(15, Math.min(240, Number(goalDraft.durationMin) || 45)),
+          sessionsPerWeek: Math.max(1, Math.min(14, Number(goalDraft.sessionsPerWeek) || 1)),
+          note: (goalDraft.note || '').trim(),
+          source: 'manual'
+        };
+        state.studyGoals.push(newG);
+        const sug = suggestSlots([newG], state.fixedEvents, state.studySlots, state.bufferSettings);
+        state.studySlots.push(...sug);
+        showToast(`Đã thêm mục tiêu & tạo ${sug.length} đề xuất`);
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function confirmDeleteGoal(goalId) {
+      const g = state.studyGoals.find(x => x.id === goalId);
+      if (!g) return;
+      openSheet(`
+        <h3 class="text-[17px] font-bold text-slate-900 mb-1.5">Xóa mục tiêu?</h3>
+        <p class="text-[13.5px] text-slate-600 mb-4">Xóa <strong>${escapeHtml(g.title)}</strong> và các slot tự học liên quan.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeModal()" class="tap-target rounded-xl bg-slate-100 text-slate-700 font-semibold">Hủy</button>
+          <button type="button" onclick="doDeleteGoal('${goalId}')" class="tap-target rounded-xl bg-[#DC2626] text-white font-semibold">Xóa luôn</button>
+        </div>
+      `);
+    }
+
+    function doDeleteGoal(goalId) {
+      state.studyGoals = state.studyGoals.filter(x => x.id !== goalId);
+      state.studySlots = state.studySlots.filter(s => s.goalId !== goalId);
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã xóa mục tiêu');
+    }
+
+    // --- 4. StudySlot Manual Editor Modal ---
+    let slotDraft = null;
+    function openSlotEditorModal(slotId) {
+      const sl = state.studySlots.find(s => s.id === slotId);
+      if (!sl) return;
+      slotDraft = { ...sl };
+      renderSlotEditorContent();
+    }
+
+    function renderSlotEditorContent() {
+      const sl = slotDraft;
+      const goal = state.studyGoals.find(g => g.id === sl.goalId);
+      const inSleep = doesRangeOverlapSleep(toMin(sl.startTime), toMin(sl.endTime), state.bufferSettings);
+      const otherApproved = getApprovedSlots().filter(x => x.id !== sl.id);
+      const { hardConflicts, bufferWarnings } = detectConflicts(
+        state.fixedEvents,
+        [...otherApproved, { ...sl, status: 'approved' }],
+        state.bufferSettings.bufferMin
+      );
+      const liveHard = hardConflicts.filter(c => c.a.id === sl.id || c.b.id === sl.id);
+      const liveWarn = bufferWarnings.filter(w => w.a.id === sl.id || w.b.id === sl.id);
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[17px] font-bold text-slate-900">Tự chỉnh buổi tự học</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[14px] font-semibold text-slate-800">${escapeHtml(goal ? goal.title : 'Tự học')}</div>
+          <div class="grid grid-cols-7 gap-1">
+            ${[0,1,2,3,4,5,6].map(idx => `
+              <button type="button" onclick="slotDraft.day=${idx}; renderSlotEditorContent()" class="h-10 rounded-xl text-[12.5px] font-semibold ${sl.day===idx ? 'bg-[#007AFF] text-white' : 'bg-slate-100 text-slate-700'}">${DAY_SHORT[idx]}</button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Bắt đầu</label>
+              <input type="time" value="${sl.startTime}" onchange="slotDraft.startTime=this.value; renderSlotEditorContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Kết thúc</label>
+              <input type="time" value="${sl.endTime}" onchange="slotDraft.endTime=this.value; renderSlotEditorContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Ghi chú</label>
+            <textarea rows="2" oninput="slotDraft.note=this.value" class="w-full px-3 py-2 rounded-xl bg-slate-100 text-[13.5px] outline-none resize-none">${escapeHtml(sl.note || '')}</textarea>
+          </div>
+          ${inSleep ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[12px]">🌙 Khung giờ này đang rơi vào giờ ngủ (${state.bufferSettings.sleepStart}–${state.bufferSettings.sleepEnd}).</div>` : ''}
+          ${liveHard.length > 0 ? `<div class="p-2.5 rounded-xl bg-[#FEF2F2] border border-red-200 text-[#DC2626] text-[12px] font-semibold">⚠️ Đang trùng lịch với ${liveHard.map(c => escapeHtml((c.a.id===sl.id?c.b:c.a).title)).join(', ')}.</div>` : ''}
+          ${liveHard.length === 0 && liveWarn.length > 0 ? `<div class="p-2.5 rounded-xl bg-[#FFFBEB] border border-amber-200 text-[#B45309] text-[12px]">Sát giờ (&lt; ${state.bufferSettings.bufferMin}p nghỉ).</div>` : ''}
+          <button type="button" onclick="saveSlotEditor()" class="tap-target w-full rounded-xl bg-[#059669] text-white font-semibold text-[14.5px]">Lưu &amp; Đồng ý buổi này</button>
+        </div>
+      `);
+    }
+
+    function saveSlotEditor() {
+      if (slotDraft.startTime === slotDraft.endTime) {
+        showToast('Giờ kết thúc phải khác giờ bắt đầu');
+        return;
+      }
+      const idx = state.studySlots.findIndex(s => s.id === slotDraft.id);
+      if (idx !== -1) {
+        state.studySlots[idx] = { ...slotDraft, status: 'approved' };
+        saveState();
+        closeModal();
+        render();
+        showToast('Đã lưu và chốt buổi tự học');
+      }
+    }
+
+    // --- 5. Reshuffle 2-Option Modal (T5) ---
+    function openReshuffleModal() {
+      openSheet(`
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[17px] font-bold text-slate-900">Sắp xếp lại khung giờ</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <p class="text-[13px] text-slate-600 mb-3.5">Chọn cách xếp lại slot tự học (lịch học và ca làm cố định luôn được giữ nguyên):</p>
+        <div class="space-y-2.5">
+          <button type="button" onclick="doReshuffle(false)" class="w-full p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-left active:scale-[0.98] transition">
+            <div class="font-bold text-[14.5px] text-emerald-900">Giữ các buổi đã Đồng ý</div>
+            <div class="text-[12px] text-emerald-700 mt-0.5">Chỉ đề xuất bổ sung/thay cho các buổi còn thiếu hoặc chưa duyệt.</div>
+          </button>
+          <button type="button" onclick="doReshuffle(true)" class="w-full p-3.5 rounded-2xl bg-violet-50 border border-violet-200 text-left active:scale-[0.98] transition">
+            <div class="font-bold text-[14.5px] text-violet-900">Xếp lại toàn bộ slot tự học</div>
+            <div class="text-[12px] text-violet-700 mt-0.5">Xóa toàn bộ slot tự học cũ (giữ nguyên mục tiêu) và tạo đề xuất mới.</div>
+          </button>
+        </div>
+      `);
+    }
+
+    function doReshuffle(resetApproved) {
+      const kept = resetApproved ? [] : getApprovedSlots();
+      const newSug = suggestSlots(state.studyGoals, state.fixedEvents, kept, state.bufferSettings);
+      state.studySlots = [...kept, ...newSug];
+      saveState();
+      closeModal();
+      render();
+      showToast(`Đã tạo ${newSug.length} đề xuất khung giờ mới`);
+    }
+
+    // --- 6. RFC 5545 .ics Export Modal (T7) ---
+    let icsOpts = { includeFixed: true, includeApproved: false, includeWeeklyReminder: true, alarmMin: 30 };
+    function openIcsExportModal() {
+      renderIcsModalContent();
+    }
+
+    function foldIcsLine(line) {
+      const enc = new TextEncoder();
+      if (enc.encode(line).length <= 75) return line;
+      const chunks = [];
+      let current = '';
+      for (const ch of line) {
+        if (enc.encode(current + ch).length > 75) {
+          chunks.push(current);
+          current = ' ' + ch;
+        } else {
+          current += ch;
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks.join('\r\n');
+    }
+
+    function escapeIcsText(s) {
+      return String(s || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function generateIcsContent() {
+      const tz = 'Asia/Ho_Chi_Minh';
+      const now = new Date();
+      const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth()+1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+      const fmtLocal = (dateObj, hhmm) => {
+        const [h, m] = hhmm.split(':').map(Number);
+        return `${dateObj.getFullYear()}${pad2(dateObj.getMonth()+1)}${pad2(dateObj.getDate())}T${pad2(h)}${pad2(m)}00`;
+      };
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Student Time//VN PWA//VI',
+        'CALSCALE:GREGORIAN',
+        `X-WR-TIMEZONE:${tz}`,
+        'BEGIN:VTIMEZONE',
+        `TZID:${tz}`,
+        'BEGIN:STANDARD',
+        'DTSTART:19700101T000000',
+        'TZOFFSETFROM:+0700',
+        'TZOFFSETTO:+0700',
+        'TZNAME:ICT',
+        'END:STANDARD',
+        'END:VTIMEZONE'
+      ];
+
+      const addEvent = (item, labelPrefix, isRecurring, specificDateStr) => {
+        const startDate = specificDateStr
+          ? new Date(specificDateStr + 'T00:00:00')
+          : getUpcomingDateForWeekday(item.day, now);
+        const endDate = new Date(startDate);
+        if (toMin(item.endTime) < toMin(item.startTime)) {
+          endDate.setDate(endDate.getDate() + 1);
+        }
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${item.id}@student-time.local`);
+        lines.push(`DTSTAMP:${dtStamp}`);
+        lines.push(`DTSTART;TZID=${tz}:${fmtLocal(startDate, item.startTime)}`);
+        lines.push(`DTEND;TZID=${tz}:${fmtLocal(endDate, item.endTime)}`);
+        if (isRecurring) {
+          lines.push(`RRULE:FREQ=WEEKLY;BYDAY=${ICS_BYDAY[item.day]}`);
+        }
+        lines.push(foldIcsLine(`SUMMARY:${escapeIcsText(`${labelPrefix} ${item.title}`)}`));
+        const roomLabel = extractRoomLabel(item.note);
+        if (roomLabel) lines.push(foldIcsLine(`LOCATION:${escapeIcsText(roomLabel)}`));
+        if (item.note) lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(item.note)}`));
+        if (icsOpts.alarmMin > 0) {
+          lines.push('BEGIN:VALARM');
+          lines.push(`TRIGGER:-PT${icsOpts.alarmMin}M`);
+          lines.push('ACTION:DISPLAY');
+          lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(`Sắp đến giờ: ${item.title}`)}`));
+          lines.push('END:VALARM');
+        }
+        lines.push('END:VEVENT');
+      };
+
+      if (icsOpts.includeFixed) {
+        for (const ev of state.fixedEvents) {
+          const prefix = ev.type === 'work' ? '[Làm]' : '[Học]';
+          addEvent(ev, prefix, ev.scheduleScope !== 'date', ev.scheduleScope === 'date' ? ev.dateStr : null);
+        }
+      }
+      if (icsOpts.includeApproved) {
+        for (const sl of getApprovedSlots()) {
+          const goal = state.studyGoals.find(g => g.id === sl.goalId);
+          addEvent({ ...sl, title: goal ? goal.title : 'Tự học', note: sl.note || (goal ? goal.note : '') }, '[Tự học]', true, null);
+        }
+      }
+      if (icsOpts.includeWeeklyReminder) {
+        appendWeeklyReminderVEvent(lines, dtStamp, tz, now);
+      }
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    function renderIcsModalContent() {
+      const approvedCount = getApprovedSlots().length;
+      const icsText = generateIcsContent();
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[17px] font-bold text-slate-900">Xuất Lịch sang iPhone (.ics)</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <div class="space-y-3">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13.5px] font-medium">
+            <input type="checkbox" ${icsOpts.includeFixed ? 'checked' : ''} onchange="icsOpts.includeFixed=this.checked; renderIcsModalContent()" class="w-4 h-4 accent-[#007AFF]" />
+            <span>Lịch học &amp; Ca làm cố định (${state.fixedEvents.length} buổi)</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[13.5px] font-medium">
+            <input type="checkbox" ${icsOpts.includeApproved ? 'checked' : ''} onchange="icsOpts.includeApproved=this.checked; renderIcsModalContent()" class="w-4 h-4 accent-[#007AFF]" />
+            <span>Slot tự học đã Đồng ý (${approvedCount} buổi)</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[13.5px] font-medium text-amber-900">
+            <input type="checkbox" ${icsOpts.includeWeeklyReminder ? 'checked' : ''} onchange="icsOpts.includeWeeklyReminder=this.checked; renderIcsModalContent()" class="w-4 h-4 accent-amber-600" />
+            <span>Nhắc gửi lịch tuần mới (${formatWeeklyDaysShort(normalizeWeeklyCheckin(state.weeklyCheckin).days)} lúc ${normalizeWeeklyCheckin(state.weeklyCheckin).time})</span>
+          </label>
+          <div>
+            <label class="block text-[12px] font-semibold text-slate-600 mb-1">Nhắc nhở trước giờ bắt đầu</label>
+            <select onchange="icsOpts.alarmMin=Number(this.value); renderIcsModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[14px] outline-none">
+              <option value="30" ${icsOpts.alarmMin===30?'selected':''}>Trước 30 phút</option>
+              <option value="15" ${icsOpts.alarmMin===15?'selected':''}>Trước 15 phút</option>
+              <option value="60" ${icsOpts.alarmMin===60?'selected':''}>Trước 60 phút</option>
+              <option value="0" ${icsOpts.alarmMin===0?'selected':''}>Không nhắc</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="downloadIcsFile()" class="tap-target rounded-xl bg-[#007AFF] text-white font-semibold text-[14px]">Tải file .ics</button>
+            <button type="button" onclick="copyIcsText()" class="tap-target rounded-xl bg-slate-100 text-slate-800 font-semibold text-[14px]">Copy nội dung .ics</button>
+          </div>
+          <details class="text-[12px] text-slate-600">
+            <summary class="font-semibold cursor-pointer py-1">Xem trước dữ liệu .ics (RFC 5545)</summary>
+            <textarea readonly rows="5" class="w-full mt-1 p-2 rounded-xl bg-slate-100 font-mono text-[10.5px] outline-none">${escapeHtml(icsText)}</textarea>
+          </details>
+          <p class="text-[12px] text-slate-500 leading-relaxed">
+            <strong>Trên iPhone Safari:</strong> Bấm <em>Tải file .ics</em> → mở file vừa tải trong Safari/Tệp → bấm <em>Thêm tất cả</em> vào ứng dụng Lịch.
+          </p>
+        </div>
+      `);
+    }
+
+    function downloadIcsFile() {
+      const text = generateIcsContent();
+      const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'student-time-lich-hoc.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file student-time-lich-hoc.ics');
+    }
+
+    function copyIcsText() {
+      copyTextReliable(generateIcsContent(), 'Đã copy nội dung .ics');
+    }
+
+    // --- 7. Apple Reminders Export Modal (T8) ---
+    function openRemindersExportModal() {
+      const selDate = getDateForWeekdayOffset(selectedDayIdx);
+      const { queue } = buildReminderQueue(selDate);
+      const payload = {
+        app: 'StudentTime',
+        exportedAt: new Date().toISOString(),
+        timezone: 'Asia/Ho_Chi_Minh',
+        reminders: queue.map(item => {
+          const itemDate = new Date(selDate);
+          if (item.isTomorrow) itemDate.setDate(itemDate.getDate() + 1);
+          const timeToUse = item.rState.status === 'snoozed' && item.rState.snoozedUntilIso
+            ? new Date(item.rState.snoozedUntilIso)
+            : new Date(itemDate.getFullYear(), itemDate.getMonth(), itemDate.getDate(), Math.floor(item.startMin / 60), item.startMin % 60);
+
+          const dueStr = `${timeToUse.getFullYear()}-${pad2(timeToUse.getMonth()+1)}-${pad2(timeToUse.getDate())} ${pad2(timeToUse.getHours())}:${pad2(timeToUse.getMinutes())}`;
+          const roomLabel = extractRoomLabel(item.note);
+          const titleWithRoom = roomLabel && !item.title.includes(roomLabel)
+            ? `${roomLabel} · ${item.title}`
+            : item.title;
+          return {
+            title: titleWithRoom,
+            dueDate: dueStr,
+            note: item.note || '',
+            type: item.eventType === 'class' ? 'Học' : item.eventType === 'work' ? 'Làm' : 'Tự học'
+          };
+        })
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+
+      const formatVnDue = (dueDate) => {
+        const [dPart, tPart] = String(dueDate).split(' ');
+        const parts = dPart ? dPart.split('-') : [];
+        return parts.length === 3 ? `${parts[2]}/${parts[1]} ${tPart || ''}`.trim() : dueDate;
+      };
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[17px] font-bold text-slate-900">Gửi sang Lời nhắc iPhone</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+        <p class="text-[12.5px] text-slate-600 mb-3 leading-relaxed">
+          Vì Apple không cho trang web tự thêm việc vào iPhone, bạn bấm nút sao chép bên dưới rồi chạy <strong>Phím tắt</strong> (chỉ cần tạo 1 lần) để nhận thông báo có sẵn nút <strong>Hoàn thành</strong> và <strong>Nhắc tôi sau</strong> ngoài màn hình khóa.
+        </p>
+
+        <div class="space-y-1.5 mb-3">
+          ${payload.reminders.length > 0 ? payload.reminders.map(r => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[12.5px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-900 truncate">${escapeHtml(r.title)}</span>
+                <span class="shrink-0 text-[#007AFF] font-semibold tabular-nums">${escapeHtml(formatVnDue(r.dueDate))}</span>
+              </div>
+              ${r.note ? `<div class="text-slate-500 mt-0.5 truncate">${escapeHtml(r.note)}</div>` : ''}
+            </div>
+          `).join('') : '<div class="text-[12.5px] text-slate-500">Không có việc đang chờ.</div>'}
+        </div>
+
+        <button type="button" onclick="copyTextReliable(document.getElementById('rem-json-box').value, 'Đã sao chép danh sách gửi iPhone')" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[14px] mb-2 active:scale-[0.98] transition">
+          Sao chép danh sách gửi iPhone
+        </button>
+
+        <div class="grid grid-cols-2 gap-1.5 mb-3">
+          <button type="button" onclick="shareRemindersJson()" class="tap-target rounded-xl bg-slate-100 text-slate-800 font-semibold text-[13px] active:scale-[0.98] transition">Chia sẻ</button>
+          <button type="button" onclick="downloadRemindersJson()" class="tap-target rounded-xl bg-slate-100 text-slate-800 font-semibold text-[13px] active:scale-[0.98] transition">Tải file dữ liệu</button>
+        </div>
+
+        <details class="mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[12px] text-slate-600">
+          <summary class="font-semibold cursor-pointer select-none">Xem dữ liệu kỹ thuật (nâng cao)</summary>
+          <textarea id="rem-json-box" readonly rows="5" class="w-full mt-2 p-2.5 rounded-xl bg-white border border-slate-200 font-mono text-[10.5px] text-slate-700 outline-none resize-none">${escapeHtml(jsonStr)}</textarea>
+        </details>
+
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[12px] text-slate-700 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-slate-900">Tạo "trợ lý tự động" trên iPhone (1 lần duy nhất):</div>
+          <div><strong>1.</strong> Mở app <em>Phím tắt (Shortcuts)</em> có sẵn → bấm dấu <strong>+</strong>.</div>
+          <div><strong>2.</strong> Thêm lệnh: <em>Nhận Bảng nhớ tạm</em>.</div>
+          <div><strong>3.</strong> Thêm lệnh: <em>Lấy từ điển từ Đầu vào</em>.</div>
+          <div><strong>4.</strong> Thêm lệnh: <em>Lấy giá trị cho</em> <code>reminders</code>.</div>
+          <div><strong>5.</strong> Thêm lệnh: <em>Lặp lại với từng mục</em> → bên trong thêm <em>Thêm Lời nhắc mới</em> với tiêu đề <code>title</code>, ngày báo <code>dueDate</code> và ghi chú <code>note</code>.</div>
+        </div>
+      `);
+    }
+
+    function shareRemindersJson() {
+      const box = document.getElementById('rem-json-box');
+      if (!box) return;
+      if (navigator.share) {
+        navigator.share({ title: 'Student Time Reminders', text: box.value }).catch(() => {});
+      } else {
+        copyTextReliable(box.value, 'Trình duyệt không hỗ trợ Chia sẻ — đã copy JSON');
+      }
+    }
+
+    function downloadRemindersJson() {
+      const box = document.getElementById('rem-json-box');
+      if (!box) return;
+      const blob = new Blob([box.value], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'student-time-reminders.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file student-time-reminders.json');
+    }
+
+    // --- 8. Cloud Sync & Google Modal (T2 Honest Status) ---
+    function openSyncModal() {
+      const reminderCount = Object.keys(state.reminderStates).length;
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[17px] font-bold text-slate-900">Đồng bộ &amp; Tài khoản Google</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-[12.5px] leading-relaxed mb-3.5">
+          <div class="font-bold mb-0.5">Trạng thái hiện tại: Lưu cục bộ trên thiết bị (localStorage)</div>
+          Đăng nhập Google thật (chế độ <code>redirect</code> để Safari PWA không chặn popup) và đồng bộ đám mây giữa laptop ↔ iPhone sẽ được nối sau khi chọn backend (Supabase hoặc Firebase).
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4 text-[12.5px]">
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">FixedEvent</div>
+            <div class="font-bold text-[17px] text-slate-900 tabular-nums">${state.fixedEvents.length}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">StudyGoal</div>
+            <div class="font-bold text-[17px] text-slate-900 tabular-nums">${state.studyGoals.length}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">BufferSettings</div>
+            <div class="font-bold text-[14px] text-slate-900 tabular-nums">${state.bufferSettings.sleepStart}–${state.bufferSettings.sleepEnd}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">ReminderItem</div>
+            <div class="font-bold text-[17px] text-slate-900 tabular-nums">${reminderCount}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[12.5px] font-bold text-slate-700">Sao lưu thủ công (chuyển laptop ↔ iPhone)</div>
+          <button type="button" onclick="exportBackupJson()" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[14px]">Xuất bản sao lưu (.json)</button>
+          <label class="tap-target w-full rounded-xl bg-slate-100 text-slate-800 font-semibold text-[14px] flex items-center justify-center cursor-pointer">
+            <span>Nhập bản sao lưu (.json)</span>
+            <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+      `);
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `student-time-backup-${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất bản sao lưu JSON');
+    }
+
+    function importBackupJson(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (
+            parsed &&
+            Array.isArray(parsed.fixedEvents) &&
+            Array.isArray(parsed.studyGoals) &&
+            Array.isArray(parsed.studySlots) &&
+            parsed.bufferSettings &&
+            typeof parsed.bufferSettings === 'object'
+          ) {
+            state = {
+              fixedEvents: parsed.fixedEvents,
+              studyGoals: parsed.studyGoals,
+              studySlots: parsed.studySlots,
+              bufferSettings: parsed.bufferSettings,
+              reminderStates: parsed.reminderStates && typeof parsed.reminderStates === 'object' ? parsed.reminderStates : {},
+              weeklyCheckin: normalizeWeeklyCheckin(parsed.weeklyCheckin),
+              usingSampleData: Boolean(parsed.usingSampleData)
+            };
+            saveState();
+            closeModal();
+            render();
+            showToast('Đã khôi phục dữ liệu từ bản sao lưu');
+          } else {
+            showToast('File sao lưu không đúng định dạng');
+          }
+        } catch (e) {
+          showToast('Không đọc được file JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- 9. Settings, Buffer & PWA Guide Modal (T1 + T5) ---
+    let bufDraft = null;
+    let wipeConfirming = false;
+    function openSettingsModal() {
+      bufDraft = { ...state.bufferSettings };
+      wipeConfirming = false;
+      renderSettingsModalContent();
+    }
+
+    function renderSettingsModalContent() {
+      openSheet(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[17px] font-bold text-slate-900">Cài đặt giờ đệm &amp; PWA</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Giờ ngủ bắt đầu</label>
+              <input type="time" value="${bufDraft.sleepStart}" onchange="bufDraft.sleepStart=this.value; renderSettingsModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Giờ thức dậy</label>
+              <input type="time" value="${bufDraft.sleepEnd}" onchange="bufDraft.sleepEnd=this.value; renderSettingsModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Nghỉ / di chuyển (phút)</label>
+              <input type="number" inputmode="numeric" min="0" max="120" value="${bufDraft.bufferMin}" onchange="bufDraft.bufferMin=Math.max(0,Math.min(120,parseInt(this.value,10)||0)); renderSettingsModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1">Mốc "Tối nay"</label>
+              <input type="time" value="${bufDraft.tonightTime}" onchange="bufDraft.tonightTime=this.value; renderSettingsModalContent()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 text-[15px] tabular-nums outline-none" />
+            </div>
+          </div>
+
+          <button type="button" onclick="saveBufferSettings()" class="tap-target w-full rounded-xl bg-[#007AFF] text-white font-semibold text-[14.5px] active:scale-[0.98] transition">Lưu cài đặt giờ đệm</button>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[12.5px] text-slate-700 space-y-2">
+            <div class="font-bold text-slate-900">Gemini API Key (tự đọc ảnh miễn phí)</div>
+            <input
+              id="gemini-api-key-input"
+              type="password"
+              value="${escapeHtml(getGeminiApiKey())}"
+              placeholder="Dán mã API Key từ Google AI Studio..."
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-[13px] outline-none focus:ring-2 focus:ring-[#007AFF]"
+            />
+            <button type="button" onclick="setGeminiApiKey(document.getElementById('gemini-api-key-input').value); showToast('Đã lưu Gemini API Key trên máy này'); renderSettingsModalContent()" class="tap-target w-full rounded-xl bg-slate-900 text-white font-semibold text-[13px] active:scale-[0.98] transition">
+              Lưu API Key
+            </button>
+            <p class="text-[11.5px] text-slate-500 leading-snug">
+              Mã chỉ lưu cục bộ trên thiết bị của bạn. Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[#007AFF] font-semibold underline">aistudio.google.com/apikey</a>.
+            </p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[12.5px] text-slate-700 space-y-1">
+            <div class="font-bold text-slate-900">Cài ra Màn hình chính iPhone (PWA)</div>
+            <p>Mở bằng <strong>Safari</strong> → bấm nút <strong>Chia sẻ</strong> (ô vuông mũi tên lên) → chọn <strong>Thêm vào Màn hình chính</strong>.</p>
+          </div>
+
+          <div class="pt-1 border-t border-slate-100 space-y-2">
+            <button type="button" onclick="restoreSampleData()" class="tap-target w-full rounded-xl bg-slate-100 text-slate-800 font-semibold text-[14px]">Khôi phục dữ liệu mẫu</button>
+            ${wipeConfirming ? `
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="wipeConfirming=false; renderSettingsModalContent()" class="tap-target rounded-xl bg-slate-100 text-slate-700 font-semibold text-[13.5px]">Hủy</button>
+                <button type="button" onclick="wipeAllData()" class="tap-target rounded-xl bg-[#DC2626] text-white font-semibold text-[13.5px]">Xóa trắng ngay</button>
+              </div>
+            ` : `
+              <button type="button" onclick="wipeConfirming=true; renderSettingsModalContent()" class="tap-target w-full rounded-xl bg-red-50 text-[#DC2626] font-semibold text-[14px]">Xóa trắng toàn bộ dữ liệu</button>
+            `}
+          </div>
+        </div>
+      `);
+    }
+
+    function saveBufferSettings() {
+      state.bufferSettings = { ...bufDraft };
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã lưu cài đặt giờ đệm');
+    }
+
+    function restoreSampleData() {
+      state = createInitialSeedData();
+      sampleBannerDismissed = false;
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã khôi phục dữ liệu mẫu');
+    }
+
+    function wipeAllData() {
+      state = {
+        fixedEvents: [],
+        studyGoals: [],
+        studySlots: [],
+        bufferSettings: { ...state.bufferSettings },
+        reminderStates: {},
+        weeklyCheckin: createDefaultWeeklyCheckin(),
+        usingSampleData: false
+      };
+      sampleBannerDismissed = true;
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã xóa trắng toàn bộ dữ liệu');
+    }
+
+    // Initial Boot
+    render();
+    maybeFireExternalWeeklyNotification(false);
+  </script>
+</body>
+</html>
